@@ -1,6 +1,11 @@
 
 import React, { useState } from "react";
-import { getWeatherByCity } from "../api/weather Api.js";
+
+import {
+  getLocations,
+  getWeatherByLocation
+} from "../api/weatherApi.js";
+
 import "../styles/weather.css";
 
 function getCondition(code) {
@@ -17,34 +22,52 @@ function getCondition(code) {
 
 function Weather() {
   const [city, setCity] = useState("Vijayawada");
+  const [locations, setLocations] = useState([]);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Search weather
+  // Search all matching locations
   const searchWeather = async (e) => {
     e.preventDefault();
 
     if (!city.trim()) {
-      setError("Please enter your village or city name");
+      setError("Please enter your village or city name.");
       return;
     }
 
     setLoading(true);
     setError("");
+    setData(null);
+    setLocations([]);
 
     try {
-      const result = await getWeatherByCity(city.trim());
-      setData(result);
+      const results = await getLocations(city.trim());
+      setLocations(results);
     } catch (err) {
       setError(err.message);
-      setData(null);
     } finally {
       setLoading(false);
     }
   };
 
-  // Current weather
+  // Select location and fetch weather
+  const selectLocation = async (place) => {
+    setLoading(true);
+    setError("");
+    setLocations([]);
+    setData(null);
+
+    try {
+      const result = await getWeatherByLocation(place);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const current = data?.weather?.current;
   const daily = data?.weather?.daily;
   const location = data?.location;
@@ -98,7 +121,6 @@ function Weather() {
   return (
     <div className="weather-page">
 
-      {/* Header */}
       <header className="weather-header">
         <div>
           <h1>🌱 AgriConnect</h1>
@@ -110,7 +132,6 @@ function Weather() {
         </span>
       </header>
 
-      {/* Search */}
       <section className="search-section">
         <h2>Check Your Location Weather</h2>
 
@@ -136,29 +157,62 @@ function Weather() {
         )}
       </section>
 
-      {/* Loading */}
       {loading && (
         <div className="loading-message">
           🌦️ Fetching weather information...
         </div>
       )}
 
+      {/* Matching locations */}
+      {locations.length > 0 && !loading && (
+        <section className="location-results">
+          <h2>📍 Select Your Location</h2>
+
+          <p>Matching places: {locations.length}</p>
+
+          {locations.map((place, index) => (
+            <button
+              type="button"
+              className="location-result"
+              key={`${place.latitude}-${place.longitude}-${index}`}
+              onClick={() => selectLocation(place)}
+              disabled={loading}
+            >
+              <strong>{place.name}</strong>
+
+              <span>
+                {[
+                  place.admin2,
+                  place.admin1,
+                  place.country
+                ].filter(Boolean).join(", ")}
+              </span>
+
+              <small>
+                Latitude: {place.latitude} |
+                Longitude: {place.longitude}
+              </small>
+
+              <small>
+                Elevation: {place.elevation ?? "N/A"} m
+              </small>
+            </button>
+          ))}
+        </section>
+      )}
+
       {/* Weather Dashboard */}
-      {data && !loading && (
+      {data && current && daily && location && !loading && (
         <>
           <section className="location-info">
             <h2>
               📍 {location.name}, {location.admin1 || location.country}
             </h2>
 
-            <p>
-              Weather information for your farming location
-            </p>
+            <p>Weather information for your farming location</p>
           </section>
 
-          {/* Current weather */}
           <section className="current-card">
-
             <div className="temperature-area">
               <div>
                 <p>Current Temperature</p>
@@ -179,9 +233,7 @@ function Weather() {
               </div>
             </div>
 
-            {/* Weather details */}
             <div className="weather-details">
-
               <div className="detail-card">
                 <span>💧</span>
                 <p>Humidity</p>
@@ -205,16 +257,13 @@ function Weather() {
                 <p>Rain Probability</p>
                 <h2>{daily.precipitation_probability_max[0]}%</h2>
               </div>
-
             </div>
           </section>
 
-          {/* Forecast */}
           <section className="forecast-section">
             <h2>📅 7-Day Weather Forecast</h2>
 
             <div className="forecast-container">
-
               {daily.time.map((date, index) => {
                 const [icon, text] = getCondition(
                   daily.weather_code[index]
@@ -222,7 +271,6 @@ function Weather() {
 
                 return (
                   <div className="forecast-card" key={date}>
-
                     <h3>
                       {index === 0
                         ? "Today"
@@ -248,17 +296,13 @@ function Weather() {
                     <p>
                       {daily.precipitation_sum[index]} mm rain
                     </p>
-
                   </div>
                 );
               })}
-
             </div>
           </section>
 
-          {/* Sunrise and sunset */}
           <section className="sun-section">
-
             <div className="sun-card">
               <span>🌅 Sunrise</span>
 
@@ -280,10 +324,8 @@ function Weather() {
                 )}
               </h3>
             </div>
-
           </section>
 
-          {/* Farmer advice */}
           <section className="advice-section">
             <h2>🌾 Smart Farming Weather Advice</h2>
 
@@ -306,7 +348,7 @@ function Weather() {
         </>
       )}
 
-      {!data && !loading && !error && (
+      {!data && !loading && !error && locations.length === 0 && (
         <section className="welcome-section">
           <span>🌤️</span>
           <h2>Welcome to AgriConnect Weather</h2>
