@@ -1,16 +1,33 @@
 .App {
-  text-align: center;
+  min-height: 100vh;
+  background: #f4f7f2;
 }
 
 .App-header {
-  background: linear-gradient(135deg, #1f7a4d, #4ba96b);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background: linear-gradient(135deg, #145c3d, #398d59);
   color: white;
-  padding: 24px;
+  padding: 72px 24px 48px;
+}
+
+.hero,
+.dashboard {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.eyebrow {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
 }
 
 .language-button {
@@ -29,16 +46,95 @@
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  width: min(700px, 90vw);
-  margin-top: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 30px;
 }
 
-.feature-grid div {
+.feature-grid a,
+.feature-grid span {
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 12px;
-  padding: 18px 12px;
-  font-size: 18px;
+  color: white;
+  padding: 14px 10px;
+  text-decoration: none;
+}
+
+.feature-grid a:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+  padding: 28px 20px 48px;
+  box-sizing: border-box;
+}
+
+.data-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e1e9df;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(31, 75, 43, 0.06);
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #edf1eb;
+  padding-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1d603d;
+  font-size: 1.3rem;
+}
+
+.count {
+  color: #647568;
+  font-size: 0.82rem;
+}
+
+.item-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.item-list li {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.item-list li strong {
+  color: #27392c;
+}
+
+.item-list li span,
+.empty-state {
+  color: #66736a;
+  font-size: 0.93rem;
+}
+
+.error-state p {
+  color: #9c2c2c;
+}
+
+.error-state button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 13px;
+  background: #1f7a4d;
+  color: white;
+  cursor: pointer;
 }
