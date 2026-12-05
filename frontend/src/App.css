@@ -1,94 +1,140 @@
+.App {
+  min-height: 100vh;
+  background: #f4f7f2;
+}
 
-* {
+.App-header {
+  background: linear-gradient(135deg, #145c3d, #398d59);
+  color: white;
+  padding: 72px 24px 48px;
+}
+
+.hero,
+.dashboard {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.eyebrow {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
+}
+
+.language-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: white;
+  color: #1f7a4d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.feature-grid a,
+.feature-grid span {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  color: white;
+  padding: 14px 10px;
+  text-decoration: none;
+}
+
+.feature-grid a:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+  padding: 28px 20px 48px;
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, "Noto Sans Telugu", sans-serif;
-  background: #f4f8f1;
+.data-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e1e9df;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(31, 75, 43, 0.06);
 }
 
-.app-header {
-  background: #1b5e20;
-  color: white;
-  padding: 25px 5%;
-}
-
-.header-top {
+.section-heading {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 8px;
+  border-bottom: 1px solid #edf1eb;
+  padding-bottom: 12px;
 }
 
-.header-top h1 {
+.section-heading h2 {
   margin: 0;
-  font-size: 30px;
+  color: #1d603d;
+  font-size: 1.3rem;
 }
 
-.app-header h2 {
-  margin: 25px 0 8px;
+.count {
+  color: #647568;
+  font-size: 0.82rem;
 }
 
-.app-header p {
-  margin-bottom: 10px;
-}
-
-.language-buttons {
-  display: flex;
-  gap: 10px;
-}
-
-.language-buttons button {
-  padding: 10px 18px;
-  border: 1px solid white;
-  border-radius: 7px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-}
-
-.language-buttons button.active,
-.language-buttons button:hover {
-  background: white;
-  color: #1b5e20;
-}
-
-.main-nav {
-  background: white;
-  padding: 15px 5%;
-  display: flex;
+.item-list {
+  display: grid;
   gap: 12px;
-  flex-wrap: wrap;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
 }
 
-.main-nav button {
-  padding: 11px 20px;
-  border: none;
+.item-list li {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.item-list li strong {
+  color: #27392c;
+}
+
+.item-list li span,
+.empty-state {
+  color: #66736a;
+  font-size: 0.93rem;
+}
+
+.error-state p {
+  color: #9c2c2c;
+}
+
+.error-state button {
+  border: 0;
   border-radius: 7px;
-  background: #2e7d32;
+  padding: 9px 13px;
+  background: #1f7a4d;
   color: white;
   cursor: pointer;
-  font-size: 15px;
-}
-
-.main-nav button:hover {
-  background: #1b5e20;
-}
-
-@media (max-width: 600px) {
-  .header-top h1 {
-    font-size: 24px;
-  }
-
-  .app-header {
-    padding: 20px;
-  }
-
-  .main-nav {
-    padding: 12px;
-  }
 }
