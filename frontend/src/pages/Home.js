@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Sprout,
   ShoppingBasket,
@@ -18,45 +19,56 @@ import {
 import "../styles/Home.css";
 
 function Home() {
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
+
   const services = [
     {
       icon: <ShoppingBasket />,
-      title: "Agri Marketplace",
-      description: "Buy and sell fresh agricultural products directly."
+      title: te ? "వ్యవసాయ మార్కెట్" : "Agri Marketplace",
+      description: te
+        ? "తాజా వ్యవసాయ ఉత్పత్తులను నేరుగా కొనండి మరియు అమ్మండి."
+        : "Buy and sell fresh agricultural products directly."
     },
     {
       icon: <CloudSun />,
-      title: "Weather Updates",
-      description: "Get weather information to plan your farming."
+      title: te ? "వాతావరణ సమాచారం" : "Weather Updates",
+      description: te
+        ? "వ్యవసాయ ప్రణాళిక కోసం వాతావరణ సమాచారాన్ని పొందండి."
+        : "Get weather information to plan your farming."
     },
     {
       icon: <TrendingUp />,
-      title: "Market Prices",
-      description: "Check market prices and make better decisions."
+      title: te ? "మార్కెట్ ధరలు" : "Market Prices",
+      description: te
+        ? "మార్కెట్ ధరలను తెలుసుకొని మంచి నిర్ణయాలు తీసుకోండి."
+        : "Check market prices and make better decisions."
     },
     {
       icon: <Truck />,
-      title: "Delivery Support",
-      description: "Connect farmers and buyers with easy delivery."
+      title: te ? "డెలివరీ సహాయం" : "Delivery Support",
+      description: te
+        ? "రైతులు మరియు కొనుగోలుదారులను డెలివరీతో కలపండి."
+        : "Connect farmers and buyers with easy delivery."
     }
   ];
 
   const products = [
     {
-      name: "Fresh Rice",
-      category: "Grains",
+      name: te ? "తాజా బియ్యం" : "Fresh Rice",
+      category: te ? "ధాన్యాలు" : "Grains",
       price: "₹2,500 / Quintal",
       image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600"
     },
     {
-      name: "Fresh Tomatoes",
-      category: "Vegetables",
+      name: te ? "తాజా టమోటాలు" : "Fresh Tomatoes",
+      category: te ? "కూరగాయలు" : "Vegetables",
       price: "₹30 / Kg",
       image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600"
     },
     {
-      name: "Organic Wheat",
-      category: "Grains",
+      name: te ? "సేంద్రీయ గోధుమలు" : "Organic Wheat",
+      category: te ? "ధాన్యాలు" : "Grains",
       price: "₹2,400 / Quintal",
       image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600"
     }
@@ -73,16 +85,34 @@ function Home() {
         </Link>
 
         <div className="nav-links">
-          <Link to="/">Home</Link>
-          <a href="#services">Services</a>
-          <a href="#products">Marketplace</a>
-          <a href="#about">About Us</a>
+          <Link to="/">{te ? "హోమ్" : "Home"}</Link>
+          <a href="#services">{te ? "సేవలు" : "Services"}</a>
+          <a href="#products">{te ? "మార్కెట్" : "Marketplace"}</a>
+          <a href="#about">{te ? "మా గురించి" : "About Us"}</a>
         </div>
 
         <div className="nav-actions">
-          <Link to="/login" className="nav-login">Login</Link>
+          <div className="home-language-switch">
+            <button
+              className={language === "en" ? "active" : ""}
+              onClick={() => changeLanguage("en")}
+            >
+              EN
+            </button>
+            <button
+              className={language === "te" ? "active" : ""}
+              onClick={() => changeLanguage("te")}
+            >
+              తెలుగు
+            </button>
+          </div>
+
+          <Link to="/login" className="nav-login">
+            {te ? "లాగిన్" : "Login"}
+          </Link>
+
           <Link to="/register" className="nav-register">
-            Join Now <ArrowRight size={16} />
+            {te ? "చేరండి" : "Join Now"} <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -97,42 +127,44 @@ function Home() {
 
         <div className="hero-content">
           <div className="hero-badge">
-            <Leaf size={16} /> SMART FARMING. BETTER FUTURE.
+            <Leaf size={16} />
+            {te ? "స్మార్ట్ వ్యవసాయం. మెరుగైన భవిష్యత్తు." : "SMART FARMING. BETTER FUTURE."}
           </div>
 
           <h1>
-            Growing Together,
+            {te ? "కలిసి ఎదుగుదాం," : "Growing Together,"}
             <br />
-            <span>Growing Better.</span>
+            <span>{te ? "మెరుగైన భవిష్యత్తు సాధిద్దాం." : "Growing Better."}</span>
           </h1>
 
           <p>
-            Empowering farmers with technology, market access
-            and smart agricultural solutions for a better tomorrow.
+            {te
+              ? "సాంకేతికత, మార్కెట్ అవకాశాలు మరియు ఆధునిక వ్యవసాయ పరిష్కారాలతో రైతులను శక్తివంతం చేద్దాం."
+              : "Empowering farmers with technology, market access and smart agricultural solutions for a better tomorrow."}
           </p>
 
           <div className="hero-buttons">
             <Link to="/register" className="hero-primary">
-              Get Started <ArrowRight size={18} />
+              {te ? "ప్రారంభించండి" : "Get Started"} <ArrowRight size={18} />
             </Link>
 
             <a href="#services" className="hero-secondary">
-              Explore Services
+              {te ? "సేవలను చూడండి" : "Explore Services"}
             </a>
           </div>
 
           <div className="hero-stats">
             <div>
               <h3>500+</h3>
-              <span>Farmers</span>
+              <span>{te ? "రైతులు" : "Farmers"}</span>
             </div>
             <div>
               <h3>100+</h3>
-              <span>Products</span>
+              <span>{te ? "ఉత్పత్తులు" : "Products"}</span>
             </div>
             <div>
               <h3>50+</h3>
-              <span>Villages</span>
+              <span>{te ? "గ్రామాలు" : "Villages"}</span>
             </div>
           </div>
         </div>
@@ -141,9 +173,13 @@ function Home() {
       {/* SERVICES */}
       <section className="services-section" id="services">
         <div className="section-heading">
-          <span>WHAT WE OFFER</span>
-          <h2>Everything Farmers Need</h2>
-          <p>Smart solutions designed to simplify agriculture.</p>
+          <span>{te ? "మేము అందించే సేవలు" : "WHAT WE OFFER"}</span>
+          <h2>{te ? "రైతులకు అవసరమైన అన్ని సేవలు" : "Everything Farmers Need"}</h2>
+          <p>
+            {te
+              ? "వ్యవసాయాన్ని సులభతరం చేసే ఆధునిక పరిష్కారాలు."
+              : "Smart solutions designed to simplify agriculture."}
+          </p>
         </div>
 
         <div className="services-grid">
@@ -153,7 +189,7 @@ function Home() {
               <h3>{service.title}</h3>
               <p>{service.description}</p>
               <a href="#products">
-                Explore <ArrowRight size={15} />
+                {te ? "చూడండి" : "Explore"} <ArrowRight size={15} />
               </a>
             </div>
           ))}
@@ -163,9 +199,13 @@ function Home() {
       {/* PRODUCTS */}
       <section className="products-section" id="products">
         <div className="section-heading">
-          <span>FARM FRESH PRODUCTS</span>
-          <h2>Featured Products</h2>
-          <p>Discover quality agricultural products.</p>
+          <span>{te ? "తాజా వ్యవసాయ ఉత్పత్తులు" : "FARM FRESH PRODUCTS"}</span>
+          <h2>{te ? "ప్రత్యేక ఉత్పత్తులు" : "Featured Products"}</h2>
+          <p>
+            {te
+              ? "నాణ్యమైన వ్యవసాయ ఉత్పత్తులను కనుగొనండి."
+              : "Discover quality agricultural products."}
+          </p>
         </div>
 
         <div className="products-grid">
@@ -179,8 +219,8 @@ function Home() {
               <div className="product-info">
                 <h3>{product.name}</h3>
                 <strong>{product.price}</strong>
-                <Link to="/marketplace">
-                  View Product <ArrowRight size={15} />
+                <Link to="/products">
+                  {te ? "ఉత్పత్తిని చూడండి" : "View Product"} <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
@@ -198,22 +238,24 @@ function Home() {
         </div>
 
         <div className="about-content">
-          <span>ABOUT AGRI CONNECT</span>
-          <h2>Technology Meets Agriculture</h2>
+          <span>{te ? "అగ్రి కనెక్ట్ గురించి" : "ABOUT AGRI CONNECT"}</span>
+          <h2>
+            {te ? "సాంకేతికతతో వ్యవసాయం" : "Technology Meets Agriculture"}
+          </h2>
           <p>
-            Agri Connect connects farmers, buyers and agricultural
-            services through one digital platform. Our goal is to
-            make farming smarter, easier and more profitable.
+            {te
+              ? "Agri Connect రైతులు, కొనుగోలుదారులు మరియు వ్యవసాయ సేవలను ఒకే డిజిటల్ వేదికపై కలుపుతుంది. వ్యవసాయాన్ని సులభంగా, ఆధునికంగా మరియు లాభదాయకంగా మార్చడం మా లక్ష్యం."
+              : "Agri Connect connects farmers, buyers and agricultural services through one digital platform. Our goal is to make farming smarter, easier and more profitable."}
           </p>
 
           <div className="about-features">
-            <p><ShieldCheck /> Trusted Platform</p>
-            <p><Users /> Farmer Community</p>
-            <p><Handshake /> Direct Connections</p>
+            <p><ShieldCheck /> {te ? "నమ్మకమైన వేదిక" : "Trusted Platform"}</p>
+            <p><Users /> {te ? "రైతుల సంఘం" : "Farmer Community"}</p>
+            <p><Handshake /> {te ? "నేరుగా అనుసంధానం" : "Direct Connections"}</p>
           </div>
 
           <Link to="/register" className="about-button">
-            Join Our Community <ArrowRight size={17} />
+            {te ? "మా సంఘంలో చేరండి" : "Join Our Community"} <ArrowRight size={17} />
           </Link>
         </div>
       </section>
@@ -221,35 +263,39 @@ function Home() {
       {/* WHY CHOOSE US */}
       <section className="why-section">
         <div className="section-heading">
-          <span>OUR ADVANTAGES</span>
-          <h2>Why Choose Agri Connect?</h2>
+          <span>{te ? "మా ప్రత్యేకతలు" : "OUR ADVANTAGES"}</span>
+          <h2>{te ? "అగ్రి కనెక్ట్ ఎందుకు?" : "Why Choose Agri Connect?"}</h2>
         </div>
 
         <div className="why-grid">
           <div>
             <Star />
-            <h3>Easy to Use</h3>
-            <p>A simple platform for every farmer.</p>
+            <h3>{te ? "ఉపయోగించడం సులభం" : "Easy to Use"}</h3>
+            <p>{te ? "ప్రతి రైతు సులభంగా ఉపయోగించగల వేదిక." : "A simple platform for every farmer."}</p>
           </div>
           <div>
             <TrendingUp />
-            <h3>Better Opportunities</h3>
-            <p>Connect with more buyers and markets.</p>
+            <h3>{te ? "మెరుగైన అవకాశాలు" : "Better Opportunities"}</h3>
+            <p>{te ? "ఎక్కువ మంది కొనుగోలుదారులు మరియు మార్కెట్లతో అనుసంధానం." : "Connect with more buyers and markets."}</p>
           </div>
           <div>
             <ShieldCheck />
-            <h3>Reliable Platform</h3>
-            <p>Access agricultural services in one place.</p>
+            <h3>{te ? "నమ్మకమైన వేదిక" : "Reliable Platform"}</h3>
+            <p>{te ? "వ్యవసాయ సేవలన్నీ ఒకే చోట పొందండి." : "Access agricultural services in one place."}</p>
           </div>
         </div>
       </section>
 
       {/* CTA */}
       <section className="agri-cta">
-        <h2>Let's Build a Better Farming Future</h2>
-        <p>Join Agri Connect and grow your opportunities.</p>
+        <h2>
+          {te ? "మెరుగైన వ్యవసాయ భవిష్యత్తును నిర్మిద్దాం" : "Let's Build a Better Farming Future"}
+        </h2>
+        <p>
+          {te ? "Agri Connect లో చేరి మీ అవకాశాలను పెంచుకోండి." : "Join Agri Connect and grow your opportunities."}
+        </p>
         <Link to="/register">
-          Join Agri Connect <ArrowRight size={18} />
+          {te ? "అగ్రి కనెక్ట్‌లో చేరండి" : "Join Agri Connect"} <ArrowRight size={18} />
         </Link>
       </section>
 
@@ -258,11 +304,15 @@ function Home() {
         <div className="footer-brand">
           <Sprout />
           <h2>AgriConnect</h2>
-          <p>Connecting farmers. Empowering agriculture.</p>
+          <p>
+            {te
+              ? "రైతులను కలుపుతూ. వ్యవసాయాన్ని బలోపేతం చేస్తూ."
+              : "Connecting farmers. Empowering agriculture."}
+          </p>
         </div>
 
         <div className="footer-bottom">
-          © 2026 Agri Connect. All rights reserved.
+          © 2026 Agri Connect. {te ? "అన్ని హక్కులు ప్రత్యేకించబడ్డాయి." : "All rights reserved."}
         </div>
       </footer>
 

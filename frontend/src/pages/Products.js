@@ -18,11 +18,14 @@ import {
   Leaf,
   MapPin
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Product.css";
 
 function Products() {
-  const [products, setProducts] = useState([]);
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
 
+  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -36,6 +39,20 @@ function Products() {
     location: "",
     status: "Available"
   });
+
+  const categories = {
+    Vegetables: te ? "కూరగాయలు" : "Vegetables",
+    Fruits: te ? "పండ్లు" : "Fruits",
+    Grains: te ? "ధాన్యాలు" : "Grains",
+    Pulses: te ? "పప్పుధాన్యాలు" : "Pulses",
+    Spices: te ? "సుగంధ ద్రవ్యాలు" : "Spices",
+    Other: te ? "ఇతరాలు" : "Other"
+  };
+
+  const statuses = {
+    Available: te ? "అందుబాటులో ఉంది" : "Available",
+    "Out of Stock": te ? "స్టాక్ లేదు" : "Out of Stock"
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -95,7 +112,10 @@ function Products() {
   };
 
   const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this product?")) {
+    if (window.confirm(te
+      ? "ఈ ఉత్పత్తిని తొలగించాలనుకుంటున్నారా?"
+      : "Are you sure you want to delete this product?"
+    )) {
       setProducts(products.filter((product) => product.id !== id));
     }
   };
@@ -107,105 +127,134 @@ function Products() {
 
   return (
     <div className="products-page">
-
-      {/* SIDEBAR */}
       <aside className="products-sidebar">
         <Link to="/" className="products-logo">
           <Sprout />
           <span>AgriConnect</span>
         </Link>
 
-        <p className="products-menu-title">MAIN MENU</p>
+        <p className="products-menu-title">
+          {te ? "ప్రధాన మెనూ" : "MAIN MENU"}
+        </p>
 
         <nav className="products-nav">
           <Link to="/dashboard">
-            <LayoutDashboard /> Dashboard
+            <LayoutDashboard /> {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
           </Link>
 
           <Link to="/products" className="active">
-            <Package /> My Products
+            <Package /> {te ? "నా ఉత్పత్తులు" : "My Products"}
           </Link>
 
           <Link to="/orders">
-            <ShoppingCart /> My Orders
+            <ShoppingCart /> {te ? "నా ఆర్డర్లు" : "My Orders"}
           </Link>
 
           <Link to="/earnings">
-            <Wallet /> Earnings
+            <Wallet /> {te ? "ఆదాయం" : "Earnings"}
           </Link>
 
           <Link to="/profile">
-            <User /> My Profile
+            <User /> {te ? "నా ప్రొఫైల్" : "My Profile"}
           </Link>
         </nav>
 
         <div className="products-sidebar-bottom">
           <div className="products-sidebar-help">
             <Leaf />
-            <h4>Grow Together!</h4>
-            <p>Sell your products and reach more buyers.</p>
+            <h4>{te ? "కలిసి ఎదుగుదాం!" : "Grow Together!"}</h4>
+            <p>
+              {te
+                ? "మీ ఉత్పత్తులను అమ్మి మరిన్ని కొనుగోలుదారులను చేరుకోండి."
+                : "Sell your products and reach more buyers."}
+            </p>
           </div>
 
           <Link to="/login" className="products-logout">
-            <LogOut /> Logout
+            <LogOut /> {te ? "లాగ్అవుట్" : "Logout"}
           </Link>
         </div>
       </aside>
 
-      {/* MAIN CONTENT */}
       <main className="products-main">
-
         <header className="products-header">
           <div>
-            <p>Pages / My Products</p>
-            <h1>My Products</h1>
-            <span>Manage and showcase your agricultural products.</span>
+            <p>
+              {te ? "పేజీలు / నా ఉత్పత్తులు" : "Pages / My Products"}
+            </p>
+            <h1>{te ? "నా ఉత్పత్తులు" : "My Products"}</h1>
+            <span>
+              {te
+                ? "మీ వ్యవసాయ ఉత్పత్తులను నిర్వహించండి మరియు ప్రదర్శించండి."
+                : "Manage and showcase your agricultural products."}
+            </span>
           </div>
 
-          <button
-            className="add-product-button"
-            onClick={() => setShowForm(true)}
-          >
-            <Plus size={19} /> Add New Product
-          </button>
+          <div className="products-header-actions">
+            <div className="language-switch">
+              <button
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+              <button
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+
+            <button
+              className="add-product-button"
+              onClick={() => setShowForm(true)}
+            >
+              <Plus size={19} />
+              {te ? "కొత్త ఉత్పత్తిని జోడించండి" : "Add New Product"}
+            </button>
+          </div>
         </header>
 
-        {/* STATS */}
         <section className="products-summary">
           <div>
-            <span>Total Products</span>
+            <span>{te ? "మొత్తం ఉత్పత్తులు" : "Total Products"}</span>
             <h2>{products.length}</h2>
           </div>
 
           <div>
-            <span>Available Products</span>
-            <h2>{products.filter((p) => p.status === "Available").length}</h2>
+            <span>{te ? "అందుబాటులో ఉన్నవి" : "Available Products"}</span>
+            <h2>
+              {products.filter((p) => p.status === "Available").length}
+            </h2>
           </div>
 
           <div>
-            <span>Product Categories</span>
+            <span>{te ? "ఉత్పత్తుల రకాలు" : "Product Categories"}</span>
             <h2>{new Set(products.map((p) => p.category)).size}</h2>
           </div>
         </section>
 
-        {/* SEARCH */}
         <section className="products-toolbar">
           <div className="products-search">
             <Search />
             <input
               type="text"
-              placeholder="Search products by name or category..."
+              placeholder={
+                te
+                  ? "పేరు లేదా రకం ద్వారా ఉత్పత్తులను వెతకండి..."
+                  : "Search products by name or category..."
+              }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
 
           <div className="products-filter-label">
-            <Filter size={17} /> All Products
+            <Filter size={17} /> {te ? "అన్ని ఉత్పత్తులు" : "All Products"}
           </div>
         </section>
 
-        {/* PRODUCT LIST */}
         <section className="products-grid">
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
@@ -216,29 +265,30 @@ function Products() {
                   </div>
 
                   <span className="product-status">
-                    {product.status}
+                    {statuses[product.status]}
                   </span>
                 </div>
 
                 <div className="product-card-content">
                   <span className="product-category">
-                    {product.category}
+                    {categories[product.category] || product.category}
                   </span>
 
                   <h3>{product.name}</h3>
 
                   <div className="product-location">
-                    <MapPin size={14} /> {product.location || "Not specified"}
+                    <MapPin size={14} />
+                    {product.location || (te ? "పేర్కొనలేదు" : "Not specified")}
                   </div>
 
                   <div className="product-card-details">
                     <div>
-                      <small>Price</small>
+                      <small>{te ? "ధర" : "Price"}</small>
                       <strong>₹{product.price}/{product.unit}</strong>
                     </div>
 
                     <div>
-                      <small>Quantity</small>
+                      <small>{te ? "పరిమాణం" : "Quantity"}</small>
                       <strong>{product.quantity} {product.unit}</strong>
                     </div>
                   </div>
@@ -248,14 +298,14 @@ function Products() {
                       className="product-edit-button"
                       onClick={() => handleEdit(product)}
                     >
-                      <Edit size={15} /> Edit
+                      <Edit size={15} /> {te ? "మార్చండి" : "Edit"}
                     </button>
 
                     <button
                       className="product-delete-button"
                       onClick={() => handleDelete(product.id)}
                     >
-                      <Trash2 size={15} /> Delete
+                      <Trash2 size={15} /> {te ? "తొలగించండి" : "Delete"}
                     </button>
                   </div>
                 </div>
@@ -264,27 +314,41 @@ function Products() {
           ) : (
             <div className="products-empty">
               <Package size={42} />
-              <h3>No Products Found</h3>
-              <p>Try another search or add a new product.</p>
+              <h3>
+                {te ? "ఉత్పత్తులు కనుగొనబడలేదు" : "No Products Found"}
+              </h3>
+              <p>
+                {te
+                  ? "మరొక పదంతో వెతకండి లేదా కొత్త ఉత్పత్తిని జోడించండి."
+                  : "Try another search or add a new product."}
+              </p>
             </div>
           )}
         </section>
 
         <footer className="products-footer">
-          © 2026 AgriConnect. Empowering Farmers. Growing Together.
+          © 2026 AgriConnect.{" "}
+          {te
+            ? "రైతులకు సాధికారత. కలిసి అభివృద్ధి చెందుదాం."
+            : "Empowering Farmers. Growing Together."}
         </footer>
-
       </main>
 
-      {/* ADD / EDIT PRODUCT MODAL */}
       {showForm && (
         <div className="product-modal-overlay">
           <div className="product-modal">
-
             <div className="product-modal-header">
               <div>
-                <h2>{editingId ? "Edit Product" : "Add New Product"}</h2>
-                <p>Enter your agricultural product details.</p>
+                <h2>
+                  {editingId
+                    ? (te ? "ఉత్పత్తిని మార్చండి" : "Edit Product")
+                    : (te ? "కొత్త ఉత్పత్తిని జోడించండి" : "Add New Product")}
+                </h2>
+                <p>
+                  {te
+                    ? "మీ వ్యవసాయ ఉత్పత్తి వివరాలను నమోదు చేయండి."
+                    : "Enter your agricultural product details."}
+                </p>
               </div>
 
               <button onClick={closeForm} className="modal-close">
@@ -294,49 +358,49 @@ function Products() {
 
             <form onSubmit={handleSubmit}>
               <div className="product-form-group">
-                <label>Product Name</label>
+                <label>{te ? "ఉత్పత్తి పేరు" : "Product Name"}</label>
                 <input
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Example: Organic Rice"
+                  placeholder={te ? "ఉదా: సేంద్రియ బియ్యం" : "Example: Organic Rice"}
                   required
                 />
               </div>
 
               <div className="product-form-row">
                 <div className="product-form-group">
-                  <label>Category</label>
+                  <label>{te ? "వర్గం" : "Category"}</label>
                   <select
                     name="category"
                     value={formData.category}
                     onChange={handleChange}
                   >
-                    <option>Vegetables</option>
-                    <option>Fruits</option>
-                    <option>Grains</option>
-                    <option>Pulses</option>
-                    <option>Spices</option>
-                    <option>Other</option>
+                    <option value="Vegetables">{categories.Vegetables}</option>
+                    <option value="Fruits">{categories.Fruits}</option>
+                    <option value="Grains">{categories.Grains}</option>
+                    <option value="Pulses">{categories.Pulses}</option>
+                    <option value="Spices">{categories.Spices}</option>
+                    <option value="Other">{categories.Other}</option>
                   </select>
                 </div>
 
                 <div className="product-form-group">
-                  <label>Status</label>
+                  <label>{te ? "స్థితి" : "Status"}</label>
                   <select
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
                   >
-                    <option>Available</option>
-                    <option>Out of Stock</option>
+                    <option value="Available">{statuses.Available}</option>
+                    <option value="Out of Stock">{statuses["Out of Stock"]}</option>
                   </select>
                 </div>
               </div>
 
               <div className="product-form-row">
                 <div className="product-form-group">
-                  <label>Price (₹)</label>
+                  <label>{te ? "ధర (₹)" : "Price (₹)"}</label>
                   <input
                     type="number"
                     name="price"
@@ -344,20 +408,20 @@ function Products() {
                     step="0.01"
                     value={formData.price}
                     onChange={handleChange}
-                    placeholder="Enter price"
+                    placeholder={te ? "ధర నమోదు చేయండి" : "Enter price"}
                     required
                   />
                 </div>
 
                 <div className="product-form-group">
-                  <label>Quantity</label>
+                  <label>{te ? "పరిమాణం" : "Quantity"}</label>
                   <input
                     type="number"
                     name="quantity"
                     min="0"
                     value={formData.quantity}
                     onChange={handleChange}
-                    placeholder="Enter quantity"
+                    placeholder={te ? "పరిమాణం నమోదు చేయండి" : "Enter quantity"}
                     required
                   />
                 </div>
@@ -365,7 +429,7 @@ function Products() {
 
               <div className="product-form-row">
                 <div className="product-form-group">
-                  <label>Unit</label>
+                  <label>{te ? "కొలత యూనిట్" : "Unit"}</label>
                   <select
                     name="unit"
                     value={formData.unit}
@@ -380,12 +444,12 @@ function Products() {
                 </div>
 
                 <div className="product-form-group">
-                  <label>Village / Location</label>
+                  <label>{te ? "గ్రామం / ప్రాంతం" : "Village / Location"}</label>
                   <input
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
-                    placeholder="Enter location"
+                    placeholder={te ? "ప్రాంతం నమోదు చేయండి" : "Enter location"}
                     required
                   />
                 </div>
@@ -397,19 +461,19 @@ function Products() {
                   className="modal-cancel"
                   onClick={closeForm}
                 >
-                  Cancel
+                  {te ? "రద్దు చేయండి" : "Cancel"}
                 </button>
 
                 <button type="submit" className="modal-save">
-                  {editingId ? "Update Product" : "Save Product"}
+                  {editingId
+                    ? (te ? "ఉత్పత్తిని అప్‌డేట్ చేయండి" : "Update Product")
+                    : (te ? "ఉత్పత్తిని సేవ్ చేయండి" : "Save Product")}
                 </button>
               </div>
             </form>
-
           </div>
         </div>
       )}
-
     </div>
   );
 }

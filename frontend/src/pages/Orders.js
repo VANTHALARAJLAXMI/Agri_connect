@@ -16,11 +16,22 @@ import {
   XCircle
 } from "lucide-react";
 
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Orders.css";
 
 function Orders() {
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
+
   const [search, setSearch] = useState("");
   const [orders, setOrders] = useState([]);
+
+  const statusLabels = {
+    Pending: te ? "పెండింగ్" : "Pending",
+    Processing: te ? "ప్రాసెసింగ్" : "Processing",
+    Delivered: te ? "డెలివరీ అయింది" : "Delivered",
+    Cancelled: te ? "రద్దు చేయబడింది" : "Cancelled"
+  };
 
   const updateStatus = (id, newStatus) => {
     setOrders((previousOrders) =>
@@ -54,43 +65,45 @@ function Orders() {
           </div>
           <div>
             <h2>AgriConnect</h2>
-            <span>Farmer Portal</span>
+            <span>{te ? "రైతు పోర్టల్" : "Farmer Portal"}</span>
           </div>
         </Link>
 
-        <div className="orders-menu-title">MAIN MENU</div>
+        <div className="orders-menu-title">
+          {te ? "ప్రధాన మెనూ" : "MAIN MENU"}
+        </div>
 
         <nav className="orders-nav">
           <Link to="/dashboard" className="orders-nav-link">
             <LayoutDashboard size={19} />
-            Dashboard
+            {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
           </Link>
 
           <Link to="/products" className="orders-nav-link">
             <Package size={19} />
-            My Products
+            {te ? "నా ఉత్పత్తులు" : "My Products"}
           </Link>
 
           <Link to="/orders" className="orders-nav-link active">
             <ShoppingCart size={19} />
-            Orders
+            {te ? "ఆర్డర్లు" : "Orders"}
           </Link>
 
           <Link to="/earnings" className="orders-nav-link">
             <Wallet size={19} />
-            Earnings
+            {te ? "ఆదాయం" : "Earnings"}
           </Link>
 
           <Link to="/profile" className="orders-nav-link">
             <User size={19} />
-            My Profile
+            {te ? "నా ప్రొఫైల్" : "My Profile"}
           </Link>
         </nav>
 
         <div className="orders-sidebar-bottom">
           <Link to="/login" className="orders-logout">
             <LogOut size={19} />
-            Logout
+            {te ? "లాగ్అవుట్" : "Logout"}
           </Link>
         </div>
       </aside>
@@ -98,37 +111,60 @@ function Orders() {
       <main className="orders-main">
         <header className="orders-header">
           <div>
-            <span className="orders-breadcrumb">Dashboard / Orders</span>
-            <h1>My Orders</h1>
-            <p>Manage and track your customer orders.</p>
+            <span className="orders-breadcrumb">
+              {te ? "డ్యాష్‌బోర్డ్ / ఆర్డర్లు" : "Dashboard / Orders"}
+            </span>
+            <h1>{te ? "నా ఆర్డర్లు" : "My Orders"}</h1>
+            <p>
+              {te
+                ? "మీ కస్టమర్ ఆర్డర్లను నిర్వహించండి మరియు ట్రాక్ చేయండి."
+                : "Manage and track your customer orders."}
+            </p>
           </div>
 
-          <div className="orders-header-icon">
-            <ShoppingCart size={23} />
+          <div className="orders-header-actions">
+            <div className="language-switch">
+              <button
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+              <button
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+
+            <div className="orders-header-icon">
+              <ShoppingCart size={23} />
+            </div>
           </div>
         </header>
 
         <section className="orders-stats">
           <div className="orders-stat-card">
-            <span>Total Orders</span>
+            <span>{te ? "మొత్తం ఆర్డర్లు" : "Total Orders"}</span>
             <h2>{orders.length}</h2>
             <ShoppingCart size={23} />
           </div>
 
           <div className="orders-stat-card">
-            <span>Pending</span>
+            <span>{te ? "పెండింగ్" : "Pending"}</span>
             <h2>{orders.filter(o => o.status === "Pending").length}</h2>
             <Clock size={23} />
           </div>
 
           <div className="orders-stat-card">
-            <span>Processing</span>
+            <span>{te ? "ప్రాసెసింగ్" : "Processing"}</span>
             <h2>{orders.filter(o => o.status === "Processing").length}</h2>
             <Truck size={23} />
           </div>
 
           <div className="orders-stat-card">
-            <span>Delivered</span>
+            <span>{te ? "డెలివరీ అయినవి" : "Delivered"}</span>
             <h2>{orders.filter(o => o.status === "Delivered").length}</h2>
             <CheckCircle size={23} />
           </div>
@@ -137,15 +173,19 @@ function Orders() {
         <section className="orders-content">
           <div className="orders-content-heading">
             <div>
-              <h2>Recent Orders</h2>
-              <p>View and manage all your customer orders.</p>
+              <h2>{te ? "ఇటీవలి ఆర్డర్లు" : "Recent Orders"}</h2>
+              <p>
+                {te
+                  ? "మీ కస్టమర్ల ఆర్డర్లను చూడండి మరియు నిర్వహించండి."
+                  : "View and manage all your customer orders."}
+              </p>
             </div>
 
             <div className="orders-search">
               <Search size={18} />
               <input
                 type="text"
-                placeholder="Search orders..."
+                placeholder={te ? "ఆర్డర్లను వెతకండి..." : "Search orders..."}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -156,14 +196,14 @@ function Orders() {
             <table className="orders-table">
               <thead>
                 <tr>
-                  <th>Order ID</th>
-                  <th>Customer</th>
-                  <th>Product</th>
-                  <th>Date</th>
-                  <th>Quantity</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                  <th>Update Status</th>
+                  <th>{te ? "ఆర్డర్ ఐడి" : "Order ID"}</th>
+                  <th>{te ? "కస్టమర్" : "Customer"}</th>
+                  <th>{te ? "ఉత్పత్తి" : "Product"}</th>
+                  <th>{te ? "తేదీ" : "Date"}</th>
+                  <th>{te ? "పరిమాణం" : "Quantity"}</th>
+                  <th>{te ? "మొత్తం" : "Amount"}</th>
+                  <th>{te ? "స్థితి" : "Status"}</th>
+                  <th>{te ? "స్థితిని మార్చండి" : "Update Status"}</th>
                 </tr>
               </thead>
 
@@ -181,7 +221,7 @@ function Orders() {
                     <td>
                       <span className={`orders-status ${order.status.toLowerCase()}`}>
                         {getStatusIcon(order.status)}
-                        {order.status}
+                        {statusLabels[order.status]}
                       </span>
                     </td>
                     <td>
@@ -192,10 +232,10 @@ function Orders() {
                           updateStatus(order.id, e.target.value)
                         }
                       >
-                        <option value="Pending">Pending</option>
-                        <option value="Processing">Processing</option>
-                        <option value="Delivered">Delivered</option>
-                        <option value="Cancelled">Cancelled</option>
+                        <option value="Pending">{statusLabels.Pending}</option>
+                        <option value="Processing">{statusLabels.Processing}</option>
+                        <option value="Delivered">{statusLabels.Delivered}</option>
+                        <option value="Cancelled">{statusLabels.Cancelled}</option>
                       </select>
                     </td>
                   </tr>
@@ -204,7 +244,7 @@ function Orders() {
                 {filteredOrders.length === 0 && (
                   <tr>
                     <td colSpan="8" className="orders-empty">
-                      No orders found.
+                      {te ? "ఆర్డర్లు ఏవీ కనుగొనబడలేదు." : "No orders found."}
                     </td>
                   </tr>
                 )}
@@ -213,7 +253,9 @@ function Orders() {
           </div>
 
           <p className="orders-note">
-            Orders will appear here when customers place orders.
+            {te
+              ? "కస్టమర్లు ఆర్డర్లు చేసినప్పుడు అవి ఇక్కడ కనిపిస్తాయి."
+              : "Orders will appear here when customers place orders."}
           </p>
         </section>
       </main>

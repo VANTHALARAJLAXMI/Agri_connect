@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -11,10 +10,14 @@ import {
   Tractor,
   ShieldCheck
 } from "lucide-react";
+
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
 
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -45,7 +48,11 @@ function Login() {
     );
 
     if (!user) {
-      setError("Invalid email or password. Please try again.");
+      setError(
+        te
+          ? "చెల్లని ఈమెయిల్ లేదా పాస్‌వర్డ్. దయచేసి మళ్లీ ప్రయత్నించండి."
+          : "Invalid email or password. Please try again."
+      );
       return;
     }
 
@@ -80,30 +87,46 @@ function Login() {
 
           <span className="login-tag">
             <Tractor size={17} />
-            YOUR FARMING JOURNEY STARTS HERE
+            {te
+              ? "మీ వ్యవసాయ ప్రయాణం ఇక్కడ ప్రారంభమవుతుంది"
+              : "YOUR FARMING JOURNEY STARTS HERE"}
           </span>
 
           <h1>
-            Welcome Back,
+            {te ? "తిరిగి స్వాగతం," : "Welcome Back,"}
             <br />
-            <span>Farmer!</span>
+            <span>{te ? "రైతు!" : "Farmer!"}</span>
           </h1>
 
           <p>
-            Login to your AgriConnect account and explore
-            smarter agricultural opportunities.
+            {te
+              ? "మీ AgriConnect ఖాతాలోకి లాగిన్ అయి మెరుగైన వ్యవసాయ అవకాశాలను అన్వేషించండి."
+              : "Login to your AgriConnect account and explore smarter agricultural opportunities."}
           </p>
 
           <div className="login-benefits">
-            <div><ShieldCheck /> Secure Farmer Access</div>
-            <div><ShieldCheck /> Smart Agriculture Services</div>
-            <div><ShieldCheck /> Connect With Buyers</div>
+            <div>
+              <ShieldCheck />
+              {te ? "సురక్షిత రైతు ప్రవేశం" : "Secure Farmer Access"}
+            </div>
+
+            <div>
+              <ShieldCheck />
+              {te ? "స్మార్ట్ వ్యవసాయ సేవలు" : "Smart Agriculture Services"}
+            </div>
+
+            <div>
+              <ShieldCheck />
+              {te ? "కొనుగోలుదారులతో అనుసంధానం" : "Connect With Buyers"}
+            </div>
           </div>
 
         </div>
 
         <div className="login-left-footer">
-          Empowering Farmers. Growing Together.
+          {te
+            ? "రైతులకు సాధికారత. కలిసి అభివృద్ధి చెందుదాం."
+            : "Empowering Farmers. Growing Together."}
         </div>
 
       </div>
@@ -113,20 +136,56 @@ function Login() {
 
         <div className="login-form-container">
 
+          <div style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            marginBottom: "20px"
+          }}>
+            <div className="language-switch">
+              <button
+                type="button"
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+
+              <button
+                type="button"
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+          </div>
+
           <div className="login-mobile-logo">
             <Sprout /> AgriConnect
           </div>
 
           <div className="login-heading">
-            <span>WELCOME BACK</span>
-            <h2>Login to Your Account</h2>
-            <p>Enter your credentials to continue.</p>
+            <span>
+              {te ? "తిరిగి స్వాగతం" : "WELCOME BACK"}
+            </span>
+
+            <h2>
+              {te ? "మీ ఖాతాలోకి లాగిన్ అవ్వండి" : "Login to Your Account"}
+            </h2>
+
+            <p>
+              {te
+                ? "కొనసాగించడానికి మీ వివరాలను నమోదు చేయండి."
+                : "Enter your credentials to continue."}
+            </p>
           </div>
 
           <form onSubmit={handleSubmit}>
 
             <div className="login-input-group">
-              <label>Email Address</label>
+              <label>
+                {te ? "ఈమెయిల్ చిరునామా" : "Email Address"}
+              </label>
 
               <div className="login-input">
                 <Mail />
@@ -134,7 +193,9 @@ function Login() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter your email address"
+                  placeholder={
+                    te ? "మీ ఈమెయిల్ చిరునామా నమోదు చేయండి" : "Enter your email address"
+                  }
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -143,7 +204,9 @@ function Login() {
             </div>
 
             <div className="login-input-group">
-              <label>Password</label>
+              <label>
+                {te ? "పాస్‌వర్డ్" : "Password"}
+              </label>
 
               <div className="login-input">
                 <Lock />
@@ -151,7 +214,9 @@ function Login() {
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
-                  placeholder="Enter your password"
+                  placeholder={
+                    te ? "మీ పాస్‌వర్డ్ నమోదు చేయండి" : "Enter your password"
+                  }
                   value={formData.password}
                   onChange={handleChange}
                   required
@@ -161,6 +226,7 @@ function Login() {
                   type="button"
                   className="login-password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff /> : <Eye />}
                 </button>
@@ -175,11 +241,12 @@ function Login() {
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                 />
-                Remember me
+
+                {te ? "నన్ను గుర్తుంచుకోండి" : "Remember me"}
               </label>
 
               <Link to="/forgot-password">
-                Forgot Password?
+                {te ? "పాస్‌వర్డ్ మర్చిపోయారా?" : "Forgot Password?"}
               </Link>
 
             </div>
@@ -191,12 +258,16 @@ function Login() {
             )}
 
             <button type="submit" className="login-submit">
-              Login to Account <ArrowRight size={18} />
+              {te ? "ఖాతాలోకి లాగిన్ అవ్వండి" : "Login to Account"}
+              <ArrowRight size={18} />
             </button>
 
             <p className="login-register-link">
-              Don't have an account?
-              <Link to="/register"> Create Account</Link>
+              {te ? "మీకు ఖాతా లేదా?" : "Don't have an account?"}
+
+              <Link to="/register">
+                {te ? " ఖాతాను సృష్టించండి" : " Create Account"}
+              </Link>
             </p>
 
           </form>

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   Bell,
@@ -6,12 +5,16 @@ import {
   CreditCard,
   Package,
   CheckCircle,
-  Trash2,
+  Trash2
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Notifications.css";
 
 function Notifications() {
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
+
   const [notifications, setNotifications] = useState([]);
 
   const markAllRead = () => {
@@ -39,21 +42,36 @@ function Notifications() {
 
       <aside className="notification-sidebar">
         <h2>🌱 AgriConnect</h2>
-        <p>Farmer Portal</p>
+        <p>{te ? "రైతు పోర్టల్" : "Farmer Portal"}</p>
 
         <nav>
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/products">My Products</Link>
-          <Link to="/orders">Orders</Link>
-          <Link to="/earnings">Earnings</Link>
-          <Link to="/profile">Profile</Link>
+          <Link to="/dashboard">
+            {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
+          </Link>
+
+          <Link to="/products">
+            {te ? "నా ఉత్పత్తులు" : "My Products"}
+          </Link>
+
+          <Link to="/orders">
+            {te ? "ఆర్డర్లు" : "Orders"}
+          </Link>
+
+          <Link to="/earnings">
+            {te ? "ఆదాయం" : "Earnings"}
+          </Link>
+
+          <Link to="/profile">
+            {te ? "ప్రొఫైల్" : "Profile"}
+          </Link>
+
           <Link to="/notifications" className="active">
-            Notifications
+            {te ? "నోటిఫికేషన్లు" : "Notifications"}
           </Link>
         </nav>
 
         <Link to="/login" className="notification-logout">
-          Logout
+          {te ? "లాగ్అవుట్" : "Logout"}
         </Link>
       </aside>
 
@@ -61,31 +79,65 @@ function Notifications() {
 
         <div className="notification-header">
           <div>
-            <h1>Notifications</h1>
-            <p>Stay updated with your farming activities.</p>
+            <h1>
+              {te ? "నోటిఫికేషన్లు" : "Notifications"}
+            </h1>
+
+            <p>
+              {te
+                ? "మీ వ్యవసాయ కార్యకలాపాల తాజా సమాచారాన్ని తెలుసుకోండి."
+                : "Stay updated with your farming activities."}
+            </p>
           </div>
 
-          <div className="notification-bell">
-            <Bell size={25} />
-            {unreadCount > 0 && <span>{unreadCount}</span>}
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div className="language-switch">
+              <button
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+
+              <button
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+
+            <div className="notification-bell">
+              <Bell size={25} />
+              {unreadCount > 0 && <span>{unreadCount}</span>}
+            </div>
           </div>
         </div>
 
         <div className="notification-summary">
           <div>
             <h3>{notifications.length}</h3>
-            <p>Total Notifications</p>
+            <p>
+              {te ? "మొత్తం నోటిఫికేషన్లు" : "Total Notifications"}
+            </p>
           </div>
 
           <div>
             <h3>{unreadCount}</h3>
-            <p>Unread Notifications</p>
+            <p>
+              {te ? "చదవని నోటిఫికేషన్లు" : "Unread Notifications"}
+            </p>
           </div>
         </div>
 
         <div className="notification-list-header">
-          <h2>Recent Notifications</h2>
-          <button onClick={markAllRead}>Mark all as read</button>
+          <h2>
+            {te ? "ఇటీవలి నోటిఫికేషన్లు" : "Recent Notifications"}
+          </h2>
+
+          <button onClick={markAllRead}>
+            {te ? "అన్నింటినీ చదివినట్లుగా గుర్తించండి" : "Mark all as read"}
+          </button>
         </div>
 
         <div className="notification-list">
@@ -93,8 +145,16 @@ function Notifications() {
           {notifications.length === 0 ? (
             <div className="notification-empty">
               <Bell size={40} />
-              <h3>No notifications yet</h3>
-              <p>New activity notifications will appear here.</p>
+
+              <h3>
+                {te ? "ఇంకా నోటిఫికేషన్లు లేవు" : "No notifications yet"}
+              </h3>
+
+              <p>
+                {te
+                  ? "కొత్త కార్యకలాపాల నోటిఫికేషన్లు ఇక్కడ కనిపిస్తాయి."
+                  : "New activity notifications will appear here."}
+              </p>
             </div>
           ) : (
             notifications.map(item => (
@@ -119,7 +179,8 @@ function Notifications() {
 
                   <button
                     onClick={() => deleteNotification(item.id)}
-                    title="Delete notification"
+                    title={te ? "నోటిఫికేషన్ తొలగించండి" : "Delete notification"}
+                    aria-label={te ? "నోటిఫికేషన్ తొలగించండి" : "Delete notification"}
                   >
                     <Trash2 size={18} />
                   </button>
@@ -132,7 +193,9 @@ function Notifications() {
 
         <div className="notification-footer">
           <CheckCircle size={18} />
-          You are viewing all your notifications.
+          {te
+            ? "మీరు అన్ని నోటిఫికేషన్లను చూస్తున్నారు."
+            : "You are viewing all your notifications."}
         </div>
 
       </main>

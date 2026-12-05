@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -17,16 +16,20 @@ import {
   CalendarDays
 } from "lucide-react";
 
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Earnings.css";
 
 function Earnings() {
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
+
   const monthlyEarnings = [
-    { month: "July", amount: 0 },
-    { month: "August", amount: 0 },
-    { month: "September", amount: 0 },
-    { month: "October", amount: 0 },
-    { month: "November", amount: 0 },
-    { month: "December", amount: 0 }
+    { month: te ? "జూలై" : "July", amount: 0 },
+    { month: te ? "ఆగస్టు" : "August", amount: 0 },
+    { month: te ? "సెప్టెంబర్" : "September", amount: 0 },
+    { month: te ? "అక్టోబర్" : "October", amount: 0 },
+    { month: te ? "నవంబర్" : "November", amount: 0 },
+    { month: te ? "డిసెంబర్" : "December", amount: 0 }
   ];
 
   const payments = [];
@@ -52,43 +55,45 @@ function Earnings() {
 
           <div>
             <h2>AgriConnect</h2>
-            <span>Farmer Portal</span>
+            <span>{te ? "రైతు పోర్టల్" : "Farmer Portal"}</span>
           </div>
         </Link>
 
-        <div className="earnings-menu-title">MAIN MENU</div>
+        <div className="earnings-menu-title">
+          {te ? "ప్రధాన మెనూ" : "MAIN MENU"}
+        </div>
 
         <nav className="earnings-nav">
           <Link to="/dashboard" className="earnings-nav-link">
             <LayoutDashboard size={19} />
-            Dashboard
+            {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
           </Link>
 
           <Link to="/products" className="earnings-nav-link">
             <Package size={19} />
-            My Products
+            {te ? "నా ఉత్పత్తులు" : "My Products"}
           </Link>
 
           <Link to="/orders" className="earnings-nav-link">
             <ShoppingCart size={19} />
-            Orders
+            {te ? "ఆర్డర్లు" : "Orders"}
           </Link>
 
           <Link to="/earnings" className="earnings-nav-link active">
             <Wallet size={19} />
-            Earnings
+            {te ? "ఆదాయం" : "Earnings"}
           </Link>
 
           <Link to="/profile" className="earnings-nav-link">
             <User size={19} />
-            My Profile
+            {te ? "నా ప్రొఫైల్" : "My Profile"}
           </Link>
         </nav>
 
         <div className="earnings-sidebar-bottom">
           <Link to="/login" className="earnings-logout">
             <LogOut size={19} />
-            Logout
+            {te ? "లాగ్అవుట్" : "Logout"}
           </Link>
         </div>
       </aside>
@@ -98,16 +103,38 @@ function Earnings() {
         <header className="earnings-header">
           <div>
             <span className="earnings-breadcrumb">
-              Dashboard / Earnings
+              {te ? "డ్యాష్‌బోర్డ్ / ఆదాయం" : "Dashboard / Earnings"}
             </span>
 
-            <h1>My Earnings</h1>
+            <h1>{te ? "నా ఆదాయం" : "My Earnings"}</h1>
 
-            <p>Track your agricultural business income and payments.</p>
+            <p>
+              {te
+                ? "మీ వ్యవసాయ వ్యాపార ఆదాయం మరియు చెల్లింపులను పర్యవేక్షించండి."
+                : "Track your agricultural business income and payments."}
+            </p>
           </div>
 
-          <div className="earnings-header-icon">
-            <Wallet size={24} />
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            <div className="language-switch">
+              <button
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+
+              <button
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+
+            <div className="earnings-header-icon">
+              <Wallet size={24} />
+            </div>
           </div>
         </header>
 
@@ -115,7 +142,7 @@ function Earnings() {
 
           <div className="earnings-stat-card">
             <div className="earnings-stat-top">
-              <span>Total Earnings</span>
+              <span>{te ? "మొత్తం ఆదాయం" : "Total Earnings"}</span>
               <IndianRupee size={21} />
             </div>
 
@@ -123,35 +150,35 @@ function Earnings() {
 
             <p>
               <TrendingUp size={15} />
-              Total earnings
+              {te ? "మొత్తం ఆదాయం" : "Total earnings"}
             </p>
           </div>
 
           <div className="earnings-stat-card">
             <div className="earnings-stat-top">
-              <span>Received Payments</span>
+              <span>{te ? "అందిన చెల్లింపులు" : "Received Payments"}</span>
               <CheckCircle size={21} />
             </div>
 
             <h2>₹{totalReceived.toLocaleString("en-IN")}</h2>
 
-            <p>Successfully received</p>
+            <p>{te ? "విజయవంతంగా అందినవి" : "Successfully received"}</p>
           </div>
 
           <div className="earnings-stat-card">
             <div className="earnings-stat-top">
-              <span>Pending Payments</span>
+              <span>{te ? "పెండింగ్ చెల్లింపులు" : "Pending Payments"}</span>
               <Clock size={21} />
             </div>
 
             <h2>₹{totalPending.toLocaleString("en-IN")}</h2>
 
-            <p>Awaiting payment</p>
+            <p>{te ? "చెల్లింపు కోసం వేచి ఉన్నాయి" : "Awaiting payment"}</p>
           </div>
 
           <div className="earnings-stat-card">
             <div className="earnings-stat-top">
-              <span>Monthly Revenue</span>
+              <span>{te ? "నెలవారీ ఆదాయం" : "Monthly Revenue"}</span>
               <CalendarDays size={21} />
             </div>
 
@@ -159,7 +186,7 @@ function Earnings() {
 
             <p>
               <ArrowUpRight size={15} />
-              Current month revenue
+              {te ? "ప్రస్తుత నెల ఆదాయం" : "Current month revenue"}
             </p>
           </div>
 
@@ -169,12 +196,16 @@ function Earnings() {
 
           <div className="earnings-section-heading">
             <div>
-              <h2>Monthly Revenue</h2>
-              <p>Your earnings overview from July to December.</p>
+              <h2>{te ? "నెలవారీ ఆదాయం" : "Monthly Revenue"}</h2>
+              <p>
+                {te
+                  ? "జూలై నుండి డిసెంబర్ వరకు మీ ఆదాయ వివరాలు."
+                  : "Your earnings overview from July to December."}
+              </p>
             </div>
 
             <span className="earnings-chart-label">
-              Last 6 Months
+              {te ? "గత 6 నెలలు" : "Last 6 Months"}
             </span>
           </div>
 
@@ -184,7 +215,7 @@ function Earnings() {
               <div className="earnings-chart-column" key={item.month}>
 
                 <span className="earnings-bar-value">
-                  ₹0
+                  ₹{item.amount}
                 </span>
 
                 <div className="earnings-bar-area">
@@ -209,8 +240,12 @@ function Earnings() {
 
           <div className="earnings-section-heading">
             <div>
-              <h2>Recent Payments</h2>
-              <p>Check your latest customer payment records.</p>
+              <h2>{te ? "ఇటీవలి చెల్లింపులు" : "Recent Payments"}</h2>
+              <p>
+                {te
+                  ? "మీ తాజా కస్టమర్ చెల్లింపు వివరాలను చూడండి."
+                  : "Check your latest customer payment records."}
+              </p>
             </div>
           </div>
 
@@ -220,12 +255,12 @@ function Earnings() {
 
               <thead>
                 <tr>
-                  <th>Payment ID</th>
-                  <th>Customer</th>
-                  <th>Product</th>
-                  <th>Date</th>
-                  <th>Amount</th>
-                  <th>Status</th>
+                  <th>{te ? "చెల్లింపు ID" : "Payment ID"}</th>
+                  <th>{te ? "కస్టమర్" : "Customer"}</th>
+                  <th>{te ? "ఉత్పత్తి" : "Product"}</th>
+                  <th>{te ? "తేదీ" : "Date"}</th>
+                  <th>{te ? "మొత్తం" : "Amount"}</th>
+                  <th>{te ? "స్థితి" : "Status"}</th>
                 </tr>
               </thead>
 
@@ -233,7 +268,9 @@ function Earnings() {
                 {payments.length === 0 && (
                   <tr>
                     <td colSpan="6" className="earnings-empty">
-                      No payment records found.
+                      {te
+                        ? "చెల్లింపు వివరాలు ఏవీ కనుగొనబడలేదు."
+                        : "No payment records found."}
                     </td>
                   </tr>
                 )}
@@ -244,7 +281,9 @@ function Earnings() {
           </div>
 
           <p className="earnings-demo-note">
-            Payment records will appear here after successful customer payments.
+            {te
+              ? "కస్టమర్ చెల్లింపులు విజయవంతమైన తర్వాత వాటి వివరాలు ఇక్కడ కనిపిస్తాయి."
+              : "Payment records will appear here after successful customer payments."}
           </p>
 
         </section>

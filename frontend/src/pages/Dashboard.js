@@ -17,14 +17,21 @@ import {
   MapPin,
   Clock
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 import "../styles/Dashboard.css";
 
 function Dashboard() {
   const navigate = useNavigate();
+  const { language, changeLanguage } = useLanguage();
+  const te = language === "te";
 
   const user =
     JSON.parse(localStorage.getItem("agriCurrentUser") || "null") ||
     JSON.parse(sessionStorage.getItem("agriCurrentUser") || "null");
+
+  const farmerName = user?.name || user?.fullName || "Farmer";
+  const firstName = farmerName.split(" ")[0];
+  const location = user?.location || user?.village;
 
   const handleLogout = () => {
     localStorage.removeItem("agriCurrentUser");
@@ -34,30 +41,30 @@ function Dashboard() {
 
   const stats = [
     {
-      title: "Total Products",
+      title: te ? "మొత్తం ఉత్పత్తులు" : "Total Products",
       value: "0",
-      change: "No products added yet",
+      change: te ? "ఇంకా ఉత్పత్తులు జోడించలేదు" : "No products added yet",
       icon: <Package />,
       color: "green"
     },
     {
-      title: "Active Orders",
+      title: te ? "యాక్టివ్ ఆర్డర్లు" : "Active Orders",
       value: "0",
-      change: "No active orders",
+      change: te ? "యాక్టివ్ ఆర్డర్లు లేవు" : "No active orders",
       icon: <ShoppingCart />,
       color: "orange"
     },
     {
-      title: "Total Earnings",
+      title: te ? "మొత్తం ఆదాయం" : "Total Earnings",
       value: "₹0",
-      change: "No earnings yet",
+      change: te ? "ఇంకా ఆదాయం లేదు" : "No earnings yet",
       icon: <Wallet />,
       color: "blue"
     },
     {
-      title: "Growth Rate",
+      title: te ? "వృద్ధి రేటు" : "Growth Rate",
       value: "0%",
-      change: "Waiting for business activity",
+      change: te ? "వ్యాపార కార్యకలాపాల కోసం వేచి ఉంది" : "Waiting for business activity",
       icon: <ArrowUpRight />,
       color: "purple"
     }
@@ -73,43 +80,49 @@ function Dashboard() {
           <span>AgriConnect</span>
         </Link>
 
-        <div className="sidebar-section-title">MAIN MENU</div>
+        <div className="sidebar-section-title">
+          {te ? "ప్రధాన మెనూ" : "MAIN MENU"}
+        </div>
 
         <nav className="dashboard-nav">
           <Link to="/dashboard" className="dashboard-nav-link active">
-            <LayoutDashboard /> Dashboard
+            <LayoutDashboard /> {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
           </Link>
 
           <Link to="/products" className="dashboard-nav-link">
-            <Package /> My Products
+            <Package /> {te ? "నా ఉత్పత్తులు" : "My Products"}
           </Link>
 
           <Link to="/orders" className="dashboard-nav-link">
-            <ShoppingCart /> My Orders
+            <ShoppingCart /> {te ? "నా ఆర్డర్లు" : "My Orders"}
           </Link>
 
           <Link to="/earnings" className="dashboard-nav-link">
-            <Wallet /> Earnings
+            <Wallet /> {te ? "ఆదాయం" : "Earnings"}
           </Link>
 
           <Link to="/profile" className="dashboard-nav-link">
-            <User /> My Profile
+            <User /> {te ? "నా ప్రొఫైల్" : "My Profile"}
           </Link>
 
           <Link to="/notifications" className="dashboard-nav-link">
-            <Bell /> Notifications
+            <Bell /> {te ? "నోటిఫికేషన్లు" : "Notifications"}
           </Link>
         </nav>
 
         <div className="sidebar-bottom">
           <div className="sidebar-help">
             <Leaf />
-            <h4>Grow Together!</h4>
-            <p>Connect with buyers and grow your farming business.</p>
+            <h4>{te ? "కలిసి ఎదుగుదాం!" : "Grow Together!"}</h4>
+            <p>
+              {te
+                ? "కొనుగోలుదారులతో కనెక్ట్ అయి మీ వ్యవసాయ వ్యాపారాన్ని అభివృద్ధి చేసుకోండి."
+                : "Connect with buyers and grow your farming business."}
+            </p>
           </div>
 
           <button className="sidebar-logout" onClick={handleLogout}>
-            <LogOut /> Logout
+            <LogOut /> {te ? "లాగ్అవుట్" : "Logout"}
           </button>
         </div>
       </aside>
@@ -118,24 +131,39 @@ function Dashboard() {
         <header className="dashboard-topbar">
           <div>
             <div className="dashboard-breadcrumb">
-              <span>Pages</span> / Dashboard
+              <span>{te ? "పేజీలు" : "Pages"}</span> /{" "}
+              {te ? "డ్యాష్‌బోర్డ్" : "Dashboard"}
             </div>
-            <h2>Farmer Dashboard</h2>
+            <h2>{te ? "రైతు డ్యాష్‌బోర్డ్" : "Farmer Dashboard"}</h2>
           </div>
 
           <div className="dashboard-top-actions">
+            <div className="language-switch">
+              <button
+                className={language === "en" ? "active" : ""}
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+              <button
+                className={language === "te" ? "active" : ""}
+                onClick={() => changeLanguage("te")}
+              >
+                తెలుగు
+              </button>
+            </div>
+
             <Link to="/notifications" className="dashboard-icon-button">
               <Bell />
             </Link>
 
             <div className="dashboard-user">
               <div className="dashboard-avatar">
-                {user?.name?.charAt(0).toUpperCase() ||
-                  user?.fullName?.charAt(0).toUpperCase() || "F"}
+                {farmerName.charAt(0).toUpperCase()}
               </div>
               <div>
-                <strong>{user?.name || user?.fullName || "Farmer"}</strong>
-                <small>Farmer Account</small>
+                <strong>{farmerName}</strong>
+                <small>{te ? "రైతు ఖాతా" : "Farmer Account"}</small>
               </div>
             </div>
           </div>
@@ -144,20 +172,23 @@ function Dashboard() {
         <section className="dashboard-welcome">
           <div className="welcome-content">
             <span className="welcome-label">
-              <Sprout size={16} /> FARMER CONTROL CENTER
+              <Sprout size={16} />
+              {te ? "రైతు నియంత్రణ కేంద్రం" : "FARMER CONTROL CENTER"}
             </span>
 
             <h1>
-              Welcome back, {(user?.name || user?.fullName || "Farmer").split(" ")[0]}!
+              {te ? `తిరిగి స్వాగతం, ${firstName}!` : `Welcome back, ${firstName}!`}
             </h1>
 
             <p>
-              Manage your agricultural business, track your orders
-              and connect with buyers in one place.
+              {te
+                ? "మీ వ్యవసాయ వ్యాపారాన్ని నిర్వహించండి, ఆర్డర్లను ట్రాక్ చేయండి మరియు కొనుగోలుదారులతో కనెక్ట్ అవ్వండి."
+                : "Manage your agricultural business, track your orders and connect with buyers in one place."}
             </p>
 
             <Link to="/products" className="welcome-button">
-              Explore Products <ArrowUpRight size={18} />
+              {te ? "ఉత్పత్తులను చూడండి" : "Explore Products"}
+              <ArrowUpRight size={18} />
             </Link>
           </div>
 
@@ -186,16 +217,26 @@ function Dashboard() {
           <div className="dashboard-panel activities-panel">
             <div className="panel-heading">
               <div>
-                <h3>Recent Activities</h3>
-                <p>Your latest farming business updates</p>
+                <h3>{te ? "ఇటీవలి కార్యకలాపాలు" : "Recent Activities"}</h3>
+                <p>
+                  {te
+                    ? "మీ వ్యవసాయ వ్యాపారానికి సంబంధించిన తాజా అప్‌డేట్స్"
+                    : "Your latest farming business updates"}
+                </p>
               </div>
             </div>
 
             <div className="activity-list">
               <div className="notification-empty">
                 <Clock size={35} />
-                <h3>No recent activities</h3>
-                <p>Your actual business activities will appear here.</p>
+                <h3>
+                  {te ? "ఇటీవలి కార్యకలాపాలు లేవు" : "No recent activities"}
+                </h3>
+                <p>
+                  {te
+                    ? "మీ వ్యాపార కార్యకలాపాలు ఇక్కడ కనిపిస్తాయి."
+                    : "Your actual business activities will appear here."}
+                </p>
               </div>
             </div>
           </div>
@@ -203,8 +244,10 @@ function Dashboard() {
           <div className="dashboard-panel quick-panel">
             <div className="panel-heading">
               <div>
-                <h3>Quick Actions</h3>
-                <p>Manage your business easily</p>
+                <h3>{te ? "త్వరిత చర్యలు" : "Quick Actions"}</h3>
+                <p>
+                  {te ? "మీ వ్యాపారాన్ని సులభంగా నిర్వహించండి" : "Manage your business easily"}
+                </p>
               </div>
             </div>
 
@@ -213,8 +256,10 @@ function Dashboard() {
                 <PlusCircle />
               </div>
               <div>
-                <h4>Add New Product</h4>
-                <p>List your agricultural products</p>
+                <h4>{te ? "కొత్త ఉత్పత్తిని జోడించండి" : "Add New Product"}</h4>
+                <p>
+                  {te ? "మీ వ్యవసాయ ఉత్పత్తులను నమోదు చేయండి" : "List your agricultural products"}
+                </p>
               </div>
               <ArrowUpRight />
             </Link>
@@ -224,8 +269,10 @@ function Dashboard() {
                 <ShoppingCart />
               </div>
               <div>
-                <h4>Manage Orders</h4>
-                <p>Check your customer orders</p>
+                <h4>{te ? "ఆర్డర్లను నిర్వహించండి" : "Manage Orders"}</h4>
+                <p>
+                  {te ? "మీ కస్టమర్ ఆర్డర్లను చూడండి" : "Check your customer orders"}
+                </p>
               </div>
               <ArrowUpRight />
             </Link>
@@ -235,8 +282,10 @@ function Dashboard() {
                 <User />
               </div>
               <div>
-                <h4>Update Profile</h4>
-                <p>Manage your farmer details</p>
+                <h4>{te ? "ప్రొఫైల్‌ను అప్‌డేట్ చేయండి" : "Update Profile"}</h4>
+                <p>
+                  {te ? "మీ రైతు వివరాలను నిర్వహించండి" : "Manage your farmer details"}
+                </p>
               </div>
               <ArrowUpRight />
             </Link>
@@ -248,17 +297,24 @@ function Dashboard() {
             <MapPin />
           </div>
           <div>
-            <h4>Your Farming Journey Starts Here</h4>
+            <h4>
+              {te ? "మీ వ్యవసాయ ప్రయాణం ఇక్కడ ప్రారంభం" : "Your Farming Journey Starts Here"}
+            </h4>
             <p>
-              {user?.location || user?.village
-                ? `Registered location: ${user.location || user.village}`
-                : "Your registered location will appear here."}
+              {location
+                ? `${te ? "నమోదు చేసిన ప్రాంతం" : "Registered location"}: ${location}`
+                : te
+                  ? "మీరు నమోదు చేసిన ప్రాంతం ఇక్కడ కనిపిస్తుంది."
+                  : "Your registered location will appear here."}
             </p>
           </div>
         </section>
 
         <footer className="dashboard-footer">
-          © 2026 AgriConnect. Empowering Farmers. Growing Together.
+          © 2026 AgriConnect.{" "}
+          {te
+            ? "రైతులకు సాధికారత. కలిసి అభివృద్ధి చెందుదాం."
+            : "Empowering Farmers. Growing Together."}
         </footer>
       </main>
     </div>
