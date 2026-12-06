@@ -1,38 +1,46 @@
 
 import React, { useState } from "react";
+import { translations } from "../language";
 
 import {
   getLocations,
   getWeatherByLocation
-} from "../api/weatherApi.js";
+} from "../api/weather Api.js";
 
 import "../styles/weather.css";
 
-function getCondition(code) {
-  if (code === 0) return ["☀️", "Clear Sky"];
-  if ([1, 2].includes(code)) return ["🌤️", "Partly Cloudy"];
-  if (code === 3) return ["☁️", "Cloudy"];
-  if ([45, 48].includes(code)) return ["🌫️", "Foggy"];
-  if ([51, 53, 55, 56, 57].includes(code)) return ["🌦️", "Drizzle"];
-  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ["🌧️", "Rainy"];
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return ["❄️", "Snow"];
-  if ([95, 96, 99].includes(code)) return ["⛈️", "Thunderstorm"];
-  return ["🌤️", "Weather Update"];
+function getCondition(code, t) {
+  if (code === 0) return ["☀️", t.clear];
+  if ([1, 2].includes(code)) return ["🌤️", t.partlyCloudy];
+  if (code === 3) return ["☁️", t.cloudy];
+  if ([45, 48].includes(code)) return ["🌫️", t.foggy];
+  if ([51, 53, 55, 56, 57].includes(code))
+    return ["🌦️", t.drizzle];
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code))
+    return ["🌧️", t.rainy];
+  if ([71, 73, 75, 77, 85, 86].includes(code))
+    return ["❄️", t.snow];
+  if ([95, 96, 99].includes(code))
+    return ["⛈️", t.thunderstorm];
+
+  return ["🌤️", t.weatherUpdate];
 }
 
-function Weather() {
+function Weather({ language, setLanguage }) {
   const [city, setCity] = useState("Vijayawada");
   const [locations, setLocations] = useState([]);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Search all matching locations
+  const t = translations[language];
+
+  // Search locations
   const searchWeather = async (e) => {
     e.preventDefault();
 
     if (!city.trim()) {
-      setError("Please enter your village or city name.");
+      setError(t.error);
       return;
     }
 
@@ -43,7 +51,16 @@ function Weather() {
 
     try {
       const results = await getLocations(city.trim());
-      setLocations(results);
+
+      if (!results || results.length === 0) {
+        setError(
+          language === "te"
+            ? "ఈ ప్రాంతం కనుగొనబడలేదు. మరోసారి ప్రయత్నించండి."
+            : "Location not found. Please try another location."
+        );
+      } else {
+        setLocations(results);
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -51,7 +68,7 @@ function Weather() {
     }
   };
 
-  // Select location and fetch weather
+  // Select location and get weather
   const selectLocation = async (place) => {
     setLoading(true);
     setError("");
@@ -73,8 +90,8 @@ function Weather() {
   const location = data?.location;
 
   const condition = current
-    ? getCondition(current.weather_code)
-    : ["🌤️", "Weather"];
+    ? getCondition(current.weather_code, t)
+    : ["🌤️", t.weatherUpdate];
 
   // Farmer advice
   const getFarmerAdvice = () => {
@@ -84,35 +101,23 @@ function Weather() {
     const rain = daily.precipitation_probability_max[0];
 
     if (rain >= 60) {
-      advice.push(
-        "High chance of rain. Avoid unnecessary irrigation and protect harvested crops."
-      );
+      advice.push(t.highRain);
     } else if (rain <= 20) {
-      advice.push(
-        "Low chance of rain. Check soil moisture and plan irrigation if required."
-      );
+      advice.push(t.lowRain);
     } else {
-      advice.push(
-        "Moderate rain possibility. Monitor soil moisture before irrigation."
-      );
+      advice.push(t.moderateRain);
     }
 
     if (current.temperature_2m >= 35) {
-      advice.push(
-        "High temperature. Monitor crops for heat stress and maintain suitable soil moisture."
-      );
+      advice.push(t.highTemperature);
     }
 
     if (current.wind_speed_10m >= 30) {
-      advice.push(
-        "Strong winds possible. Secure crop supports and protect vulnerable plants."
-      );
+      advice.push(t.strongWind);
     }
 
     if (advice.length === 1) {
-      advice.push(
-        "Continue regular crop monitoring and check local weather conditions."
-      );
+      advice.push(t.generalAdvice);
     }
 
     return advice;
@@ -121,56 +126,96 @@ function Weather() {
   return (
     <div className="weather-page">
 
+      {/* Single Header */}
       <header className="weather-header">
+
         <div>
           <h1>🌱 AgriConnect</h1>
-          <p>Smart Weather Assistance for Farmers</p>
+          <p>
+            {language === "te"
+              ? "రైతుల కోసం స్మార్ట్ వాతావరణ సహాయం"
+              : "Smart Weather Assistance for Farmers"}
+          </p>
+        </div>
+
+        <div className="language-buttons">
+          <button
+            type="button"
+            onClick={() => setLanguage("en")}
+            className={language === "en" ? "active" : ""}
+          >
+            English
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setLanguage("te")}
+            className={language === "te" ? "active" : ""}
+          >
+            తెలుగు
+          </button>
         </div>
 
         <span className="live-label">
-          ● Weather Dashboard
+          ● {t.dashboard}
         </span>
+
       </header>
 
+      {/* Search Section */}
       <section className="search-section">
-        <h2>Check Your Location Weather</h2>
+
+        <h2>{t.location}</h2>
 
         <form onSubmit={searchWeather}>
+
           <input
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            placeholder="Enter village or city name..."
+            placeholder={t.placeholder}
           />
 
           <button type="submit" disabled={loading}>
-            {loading ? "Loading..." : "🔍 Search Weather"}
+            {loading
+              ? t.loading
+              : `🔍 ${t.search}`}
           </button>
+
         </form>
 
         <p className="search-hint">
-          Search your village, town or city to get weather updates.
+          {t.searchHint}
         </p>
 
         {error && (
-          <p className="error-message">{error}</p>
+          <p className="error-message">
+            {error}
+          </p>
         )}
+
       </section>
 
+      {/* Loading */}
       {loading && (
         <div className="loading-message">
-          🌦️ Fetching weather information...
+          🌦️ {t.fetching}
         </div>
       )}
 
-      {/* Matching locations */}
+      {/* Location Results */}
       {locations.length > 0 && !loading && (
-        <section className="location-results">
-          <h2>📍 Select Your Location</h2>
 
-          <p>Matching places: {locations.length}</p>
+        <section className="location-results">
+
+          <h2>📍 {t.selectLocation}</h2>
+
+          <p>
+            {t.matchingPlaces}: {locations.length}
+          </p>
 
           {locations.map((place, index) => (
+
             <button
               type="button"
               className="location-result"
@@ -178,6 +223,7 @@ function Weather() {
               onClick={() => selectLocation(place)}
               disabled={loading}
             >
+
               <strong>{place.name}</strong>
 
               <span>
@@ -196,93 +242,134 @@ function Weather() {
               <small>
                 Elevation: {place.elevation ?? "N/A"} m
               </small>
+
             </button>
+
           ))}
+
         </section>
       )}
 
       {/* Weather Dashboard */}
       {data && current && daily && location && !loading && (
+
         <>
+
+          {/* Location */}
           <section className="location-info">
+
             <h2>
-              📍 {location.name}, {location.admin1 || location.country}
+              📍 {location.name},{" "}
+              {location.admin1 || location.country}
             </h2>
 
-            <p>Weather information for your farming location</p>
+            <p>{t.weatherInfo}</p>
+
           </section>
 
+          {/* Current Weather */}
           <section className="current-card">
+
             <div className="temperature-area">
+
               <div>
-                <p>Current Temperature</p>
+
+                <p>{t.current}</p>
 
                 <h1>
                   {Math.round(current.temperature_2m)}°C
                 </h1>
 
-                <h3>{condition[0]} {condition[1]}</h3>
+                <h3>
+                  {condition[0]} {condition[1]}
+                </h3>
 
                 <p>
-                  Feels Like: {Math.round(current.apparent_temperature)}°C
+                  {t.feelsLike}:{" "}
+                  {Math.round(current.apparent_temperature)}°C
                 </p>
+
               </div>
 
               <div className="main-icon">
                 {condition[0]}
               </div>
+
             </div>
 
+            {/* Weather Details */}
             <div className="weather-details">
+
               <div className="detail-card">
                 <span>💧</span>
-                <p>Humidity</p>
-                <h2>{current.relative_humidity_2m}%</h2>
+                <p>{t.humidity}</p>
+                <h2>
+                  {current.relative_humidity_2m}%
+                </h2>
               </div>
 
               <div className="detail-card">
                 <span>🌧️</span>
-                <p>Rainfall</p>
-                <h2>{current.precipitation} mm</h2>
+                <p>{t.rainfall}</p>
+                <h2>
+                  {current.precipitation} mm
+                </h2>
               </div>
 
               <div className="detail-card">
                 <span>💨</span>
-                <p>Wind Speed</p>
-                <h2>{current.wind_speed_10m} km/h</h2>
+                <p>{t.wind}</p>
+                <h2>
+                  {current.wind_speed_10m} km/h
+                </h2>
               </div>
 
               <div className="detail-card">
                 <span>🌧️</span>
-                <p>Rain Probability</p>
-                <h2>{daily.precipitation_probability_max[0]}%</h2>
+                <p>{t.probability}</p>
+                <h2>
+                  {daily.precipitation_probability_max[0]}%
+                </h2>
               </div>
+
             </div>
+
           </section>
 
+          {/* 7 Day Forecast */}
           <section className="forecast-section">
-            <h2>📅 7-Day Weather Forecast</h2>
+
+            <h2>📅 {t.forecast}</h2>
 
             <div className="forecast-container">
+
               {daily.time.map((date, index) => {
-                const [icon, text] = getCondition(
-                  daily.weather_code[index]
+
+                const [icon, weatherText] = getCondition(
+                  daily.weather_code[index],
+                  t
                 );
 
                 return (
+
                   <div className="forecast-card" key={date}>
+
                     <h3>
                       {index === 0
-                        ? "Today"
-                        : new Date(date + "T12:00:00").toLocaleDateString(
-                            "en-IN",
+                        ? t.today
+                        : new Date(
+                            date + "T12:00:00"
+                          ).toLocaleDateString(
+                            language === "te" ? "te-IN" : "en-IN",
                             { weekday: "short" }
                           )}
                     </h3>
 
-                    <span className="forecast-icon">{icon}</span>
+                    <span className="forecast-icon">
+                      {icon}
+                    </span>
 
-                    <p>{text}</p>
+                    <p>{weatherText}</p>
 
                     <h3>
                       {Math.round(daily.temperature_2m_max[index])}° /
@@ -294,69 +381,97 @@ function Weather() {
                     </p>
 
                     <p>
-                      {daily.precipitation_sum[index]} mm rain
+                      {daily.precipitation_sum[index]} mm
+                      {language === "te" ? " వర్షం" : " rain"}
                     </p>
+
                   </div>
+
                 );
+
               })}
+
             </div>
+
           </section>
 
+          {/* Sunrise and Sunset */}
           <section className="sun-section">
+
             <div className="sun-card">
-              <span>🌅 Sunrise</span>
+
+              <span>🌅 {t.sunrise}</span>
 
               <h3>
                 {new Date(daily.sunrise[0]).toLocaleTimeString(
-                  "en-IN",
-                  { hour: "2-digit", minute: "2-digit" }
+                  language === "te" ? "te-IN" : "en-IN",
+                  {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                  }
                 )}
               </h3>
+
             </div>
 
             <div className="sun-card">
-              <span>🌇 Sunset</span>
+
+              <span>🌇 {t.sunset}</span>
 
               <h3>
                 {new Date(daily.sunset[0]).toLocaleTimeString(
-                  "en-IN",
-                  { hour: "2-digit", minute: "2-digit" }
+                  language === "te" ? "te-IN" : "en-IN",
+                  {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                  }
                 )}
               </h3>
+
             </div>
+
           </section>
 
+          {/* Farmer Advice */}
           <section className="advice-section">
-            <h2>🌾 Smart Farming Weather Advice</h2>
+
+            <h2>🌾 {t.advice}</h2>
 
             {getFarmerAdvice().map((advice, index) => (
+
               <div className="advice-item" key={index}>
                 <span>✅</span>
                 <p>{advice}</p>
               </div>
+
             ))}
 
-            <small>
-              These are general weather-based suggestions,
-              not expert crop-specific recommendations.
-            </small>
+            <small>{t.disclaimer}</small>
+
           </section>
 
+          {/* Footer */}
           <p className="weather-footer">
-            Weather data powered by Open-Meteo API.
+            {t.footer}
           </p>
+
         </>
+
       )}
 
+      {/* Welcome Section */}
       {!data && !loading && !error && locations.length === 0 && (
+
         <section className="welcome-section">
+
           <span>🌤️</span>
-          <h2>Welcome to AgriConnect Weather</h2>
-          <p>
-            Enter your location to explore current weather
-            and a 7-day forecast.
-          </p>
+
+          <h2>{t.welcomeWeather}</h2>
+
+          <p>{t.welcomeMessage}</p>
+
         </section>
+
       )}
 
     </div>

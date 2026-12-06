@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
@@ -39,18 +38,3 @@
     ]
   }
 }
-=======
-  "name": "agriconnect",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "start": "npm --prefix frontend start",
-    "dev": "npm --prefix backend run dev",
-    "backend": "npm --prefix backend start",
-    "frontend": "npm --prefix frontend start",
-    "build": "npm --prefix frontend run build",
-    "test": "npm --prefix backend test && npm --prefix frontend test -- --watchAll=false"
-  }
-}
-
->>>>>>> d43d001495f50c538b8802abfd8c3a8666f355a6
