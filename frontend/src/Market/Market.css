@@ -1,0 +1,529 @@
+
+/* ==============================
+   AGRICONNECT - MARKET PAGE
+   ============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.market-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 3%;
+  background: #f4f8f2;
+  font-family: Arial, "Noto Sans Telugu", sans-serif;
+  color: #203b29;
+}
+
+/* HERO SECTION */
+
+.market-hero {
+  width: 100%;
+  min-height: 190px;
+  padding: 35px 40px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #14532d, #16834c, #20a464);
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 8px 25px rgba(20, 83, 45, 0.15);
+  overflow: hidden;
+}
+
+.market-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.market-hero h1 {
+  margin: 18px 0 10px;
+  font-size: 34px;
+  font-weight: 700;
+  color: white;
+}
+
+.market-hero p {
+  margin: 0;
+  font-size: 15px;
+  color: #e5f5e9;
+  line-height: 1.8;
+}
+
+.market-hero-icon {
+  font-size: 85px;
+  opacity: 0.9;
+  animation: floatCrop 3s ease-in-out infinite;
+}
+
+@keyframes floatCrop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* MARKET HEADING */
+
+.market-heading {
+  margin-top: 32px;
+  margin-bottom: 20px;
+}
+
+.market-heading h2 {
+  color: #14532d;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.market-heading p {
+  color: #718078;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* SEARCH BAR */
+
+.market-search {
+  width: 100%;
+  max-width: 480px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+
+  background: white;
+  border: 1px solid #dce8dd;
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  transition: 0.3s;
+}
+
+.market-search:focus-within {
+  border-color: #229653;
+  box-shadow: 0 0 0 3px rgba(34, 150, 83, 0.12);
+}
+
+.market-search span {
+  font-size: 18px;
+}
+
+.market-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #243c2c;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.market-search input::placeholder {
+  color: #929e95;
+}
+
+/* CROP CATEGORIES */
+
+.crop-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.crop-categories button {
+  padding: 10px 18px;
+  border: 1px solid #cfe1d1;
+  border-radius: 25px;
+  background: white;
+  color: #28643b;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.crop-categories button:hover {
+  background: #e6f4e8;
+  border-color: #2e8b4c;
+  transform: translateY(-2px);
+}
+
+.crop-categories button.category-active {
+  background: #218344;
+  color: white;
+  border-color: #218344;
+  box-shadow: 0 4px 10px rgba(33, 131, 68, 0.2);
+}
+
+/* CROP COUNT */
+
+.crop-count {
+  margin: 18px 0;
+  color: #397448;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CROP GRID */
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+/* CROP CARD */
+
+.crop-card {
+  min-width: 0;
+  padding: 24px 22px;
+  background: white;
+  border: 1px solid #e6eee5;
+  border-radius: 15px;
+
+  box-shadow: 0 4px 15px rgba(26, 66, 35, 0.06);
+
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: cardAppear 0.5s ease;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.crop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(26, 90, 45, 0.12);
+  border-color: #c8e4cd;
+}
+
+/* CROP ICON */
+
+.crop-icon {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 14px;
+  border-radius: 13px;
+  background: #eaf6ec;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 29px;
+}
+
+/* CROP NAME */
+
+.crop-card h3 {
+  margin: 0 0 5px;
+  color: #174d2c;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.crop-telugu {
+  margin: 0 0 15px;
+  color: #87958a;
+  font-size: 14px;
+}
+
+/* PRICE */
+
+.crop-price {
+  margin: 0 0 17px;
+  color: #168044;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.crop-price small {
+  color: #78877c;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* CROP INFORMATION */
+
+.crop-info {
+  border-top: 1px solid #edf1ed;
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+
+.crop-info p {
+  margin: 8px 0;
+  color: #65746a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* DETAILS BUTTON */
+
+.market-btn {
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 11px 15px;
+
+  background: #218344;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.market-btn:hover {
+  background: #145c2e;
+  box-shadow: 0 5px 12px rgba(20, 92, 46, 0.2);
+  transform: translateY(-2px);
+}
+
+/* NO CROPS FOUND */
+
+.no-crops {
+  width: 100%;
+  margin: 35px auto;
+  padding: 35px 20px;
+  text-align: center;
+
+  background: white;
+  border: 1px dashed #a9c9ad;
+  border-radius: 12px;
+
+  color: #64816a;
+  font-size: 15px;
+}
+
+/* DETAILS POPUP */
+
+.market-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  background: rgba(9, 35, 18, 0.65);
+  backdrop-filter: blur(5px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  animation: modalFade 0.25s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 30px;
+  border-radius: 17px;
+  background: white;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  margin: 12px 0;
+  color: #17552e;
+  font-size: 22px;
+}
+
+.modal-content p {
+  color: #66746a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.modal-content .crop-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.modal-content .modal-price {
+  color: #168044;
+  font-size: 30px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 50%;
+  background: #f0f5f0;
+  color: #315b3b;
+
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal-close:hover {
+  background: #e0eee2;
+  transform: rotate(90deg);
+}
+
+/* DISCLAIMER */
+
+.market-disclaimer {
+  margin: 35px 0 10px;
+  padding: 15px 18px;
+
+  border-left: 4px solid #d6a33a;
+  border-radius: 6px;
+
+  background: #fff9e9;
+  color: #79663b;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .market-hero h1 {
+    font-size: 29px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .market-page {
+    padding: 15px;
+  }
+
+  .market-hero {
+    min-height: 160px;
+    padding: 25px 20px;
+    border-radius: 13px;
+  }
+
+  .market-hero h1 {
+    font-size: 23px;
+  }
+
+  .market-hero p {
+    font-size: 13px;
+  }
+
+  .market-hero-icon {
+    font-size: 48px;
+  }
+
+  .market-heading {
+    margin-top: 25px;
+  }
+
+  .market-heading h2 {
+    font-size: 21px;
+  }
+
+  .market-search {
+    max-width: 100%;
+  }
+
+  .market-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .crop-card {
+    padding: 20px;
+  }
+
+  .crop-categories {
+    gap: 8px;
+  }
+
+  .crop-categories button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .modal-content {
+    padding: 25px 20px;
+  }
+}
+
+/* TELUGU TEXT SUPPORT */
+
+.market-page,
+.market-page button,
+.market-page input {
+  font-family: Arial, "Noto Sans Telugu", sans-serif;
+}

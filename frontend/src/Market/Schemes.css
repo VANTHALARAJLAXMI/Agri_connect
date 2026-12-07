@@ -1,0 +1,94 @@
+
+.schemes-container {
+  padding: 30px;
+  background: #f4f8f1;
+  min-height: 100vh;
+}
+
+.schemes-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.schemes-header h1 {
+  color: #1b5e20;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.schemes-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+.schemes-header input {
+  width: 90%;
+  max-width: 450px;
+  padding: 13px 16px;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.schemes-header input:focus {
+  border-color: #2e7d32;
+}
+
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.scheme-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.scheme-card:hover {
+  transform: translateY(-6px);
+}
+
+.scheme-icon {
+  font-size: 35px;
+}
+
+.scheme-card h2 {
+  color: #2e7d32;
+  font-size: 21px;
+  margin: 15px 0;
+}
+
+.scheme-card p {
+  color: #555;
+  line-height: 1.6;
+  min-height: 75px;
+}
+
+.scheme-card h4 {
+  color: #333;
+  margin: 18px 0;
+}
+
+.scheme-card a {
+  display: inline-block;
+  background: #2e7d32;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+.scheme-card a:hover {
+  background: #1b5e20;
+}
+
+.no-schemes {
+  text-align: center;
+  color: #777;
+}
