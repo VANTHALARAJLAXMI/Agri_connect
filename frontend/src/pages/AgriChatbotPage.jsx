@@ -9,11 +9,12 @@ function AgriChatbotPage({ language = "en" }) {
     <div style={{
       minHeight: "100vh",
       padding: "30px 15px",
-      background: "#f3f8f2"
+      background: "var(--agri-background, #F5F7F5)",
+      color: "var(--agri-ink, #24352A)"
     }}>
       <div style={{
         textAlign: "center",
-        color: "#176b35"
+        color: "var(--agri-dark-green, #14532D)"
       }}>
         <h1>
           {isTelugu

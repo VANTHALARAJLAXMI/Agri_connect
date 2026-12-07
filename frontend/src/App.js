@@ -1,17 +1,7 @@
-import React, { useState } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Link,
-  Navigate
-} from "react-router-dom";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import CropRecommendation from "./pages/CropRecommendation";
-import DiseaseDetection from "./pages/DiseaseDetection";
-import AgriChatbot from "./components/AgriChatbot";
-import AgriChatbotPage from "./pages/AgriChatbotPage";
-import { LanguageProvider } from "./context/LanguageContext";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
 import Home from "./pages/Home";
 import Register from "./pages/Register";
@@ -22,109 +12,94 @@ import Orders from "./pages/Orders";
 import Earnings from "./pages/Earnings";
 import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
+import Market from "./Market/Market";
+import Schemes from "./Market/Schemes";
+import BuyerDashboard from "./pages/BuyerDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import Services from "./pages/Services";
+import Marketplace from "./pages/Marketplace";
+import Weather from "./pages/Weather";
+import Delivery from "./pages/Delivery";
+import About from "./pages/About";
+import OfficerDashboard from "./pages/OfficerDashboard";
+import CropReports from "./pages/CropReports";
+import Advisories from "./pages/Advisories";
+import CropRecommendation from "./pages/CropRecommendation";
+import DiseaseDetection from "./pages/DiseaseDetection";
+import AgriChatbotPage from "./pages/AgriChatbotPage";
+import { getSessionUser } from "./services/api";
+import "./styles/FormControls.css";
+import "./styles/LanguageToggle.css";
+import "./styles/ProfessionalTheme.css";
+import "./styles/PageColorThemes.css";
+
+function ProtectedRoute({ roles, children }) {
+  const user = getSessionUser();
+  if (!user) {
+    const loginPath = roles.includes("admin")
+      ? "/admin/login"
+      : roles.includes("officer")
+        ? "/officer/login"
+        : "/login";
+    return <Navigate to={loginPath} replace />;
+  }
+  if (!roles.includes(user.role)) {
+    const home = user.role === "admin"
+      ? "/admin"
+      : user.role === "officer"
+        ? "/officer"
+        : user.role === "buyer"
+          ? "/buyer"
+          : "/dashboard";
+    return <Navigate to={home} replace />;
+  }
+  return children;
+}
+
+function LanguageAwareCropRecommendation() {
+  const { language } = useLanguage();
+  return <CropRecommendation language={language} />;
+}
+
+function LanguageAwareChatbotPage() {
+  const { language } = useLanguage();
+  return <AgriChatbotPage language={language} />;
+}
 
 function App() {
-  const [language, setLanguage] = useState("en");
-
-  const text = {
-    en: {
-      crop: "Crop Recommendation",
-      disease: "Disease Detection",
-      assistant: "AI Assistant",
-      language: "తెలుగు"
-    },
-    te: {
-      crop: "పంటల సిఫార్సులు",
-      disease: "పంట వ్యాధుల గుర్తింపు",
-      assistant: "AI సహాయకుడు",
-      language: "English"
-    }
-  };
-
-  const t = text[language];
-
   return (
     <LanguageProvider>
       <BrowserRouter>
-        <div>
-          <nav
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "15px",
-              padding: "18px",
-              backgroundColor: "#176b35"
-            }}
-          >
-            <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-              <Link
-                to="/crop-recommendation"
-                style={{ color: "white", textDecoration: "none" }}
-              >
-                {t.crop}
-              </Link>
-
-              <Link
-                to="/disease-detection"
-                style={{ color: "white", textDecoration: "none" }}
-              >
-                {t.disease}
-              </Link>
-
-              <Link
-                to="/ai-assistant"
-                style={{ color: "white", textDecoration: "none" }}
-              >
-                {t.assistant}
-              </Link>
-            </div>
-
-            <button
-              onClick={() => setLanguage(language === "en" ? "te" : "en")}
-              style={{
-                padding: "9px 16px",
-                border: "none",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontWeight: "bold"
-              }}
-            >
-              {t.language}
-            </button>
-          </nav>
-
-          <Routes>
-            <Route
-              path="/"
-              element={<Navigate to="/crop-recommendation" replace />}
-            />
-            <Route
-              path="/crop-recommendation"
-              element={<CropRecommendation language={language} />}
-            />
-            <Route
-              path="/disease-detection"
-              element={<DiseaseDetection language={language} />}
-            />
-            <Route
-              path="/ai-assistant"
-              element={<AgriChatbotPage language={language} />}
-            />
-            <Route path="/home" element={<Home />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/earnings" element={<Earnings />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/notifications" element={<Notifications />} />
-          </Routes>
-
-          <AgriChatbot mode="floating" language={language} />
-        </div>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/weather" element={<Weather />} />
+          <Route path="/delivery" element={<Delivery />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/advisories" element={<Advisories />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/officer/login" element={<Login />} />
+          <Route path="/dashboard" element={<ProtectedRoute roles={["farmer"]}><Dashboard /></ProtectedRoute>} />
+          <Route path="/officer" element={<ProtectedRoute roles={["officer"]}><OfficerDashboard /></ProtectedRoute>} />
+          <Route path="/crop-reports" element={<ProtectedRoute roles={["farmer"]}><CropReports /></ProtectedRoute>} />
+          <Route path="/products" element={<ProtectedRoute roles={["farmer"]}><Products /></ProtectedRoute>} />
+          <Route path="/orders" element={<ProtectedRoute roles={["farmer", "buyer"]}><Orders /></ProtectedRoute>} />
+          <Route path="/earnings" element={<ProtectedRoute roles={["farmer"]}><Earnings /></ProtectedRoute>} />
+          <Route path="/buyer" element={<ProtectedRoute roles={["buyer"]}><BuyerDashboard /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute roles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute roles={["farmer", "buyer", "admin"]}><Profile /></ProtectedRoute>} />
+          <Route path="/notifications" element={<ProtectedRoute roles={["farmer", "buyer", "admin"]}><Notifications /></ProtectedRoute>} />
+          <Route path="/market" element={<Market />} />
+          <Route path="/schemes" element={<Schemes />} />
+          <Route path="/crop-recommendation" element={<ProtectedRoute roles={["farmer"]}><LanguageAwareCropRecommendation /></ProtectedRoute>} />
+          <Route path="/disease-detection" element={<ProtectedRoute roles={["farmer"]}><DiseaseDetection /></ProtectedRoute>} />
+          <Route path="/ai-assistant" element={<ProtectedRoute roles={["farmer"]}><LanguageAwareChatbotPage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </BrowserRouter>
     </LanguageProvider>
   );

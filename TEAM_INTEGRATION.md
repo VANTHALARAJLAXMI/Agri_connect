@@ -24,8 +24,21 @@ Before merging frontend modules, verify each API request uses this base URL. Do 
 
 1. Create a MongoDB Atlas cluster or use a local MongoDB server.
 2. Add the connection string to `backend/.env` as `MONGO_URI`.
-3. Start the backend with `npm --prefix backend run dev`.
-4. Verify MongoDB at `http://localhost:5000/test-db`.
+3. Run `npm --prefix backend run init-db` to initialize indexes and state/UT entries.
+4. Provision the admin with `npm --prefix backend run create-admin`; there is no public admin registration.
+5. Start the backend with `npm --prefix backend run dev`.
+6. Verify MongoDB at `http://localhost:5000/test-db`.
+
+The admin imports district, mandal/taluk, and village catalog entries from JSON in the admin dashboard. The format is documented in the root README.
+
+## Account and Marketplace Roles
+
+- Farmer and buyer accounts register through `/register`.
+- Admin accounts are provisioned by the backend CLI and use `/admin/login`.
+- Farmers manage their product listings and fulfill buyer orders.
+- Buyers add products to a cart and check out in demo mode.
+- Farmer earnings are derived from successful demo-paid orders; this does not represent real payouts.
+- The admin dashboard manages accounts, listings, orders, locations, crops, market prices, and government schemes.
 
 ## API Contract
 

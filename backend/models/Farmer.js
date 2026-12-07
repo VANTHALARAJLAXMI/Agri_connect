@@ -27,9 +27,34 @@ const farmerSchema = new mongoose.Schema(
             required: true
         },
 
+        role: {
+            type: String,
+            enum: ['farmer', 'buyer', 'officer', 'admin'],
+            default: 'farmer',
+            index: true
+        },
+
+        accountStatus: {
+            type: String,
+            enum: ['pending', 'active', 'suspended'],
+            default: 'active',
+            index: true
+        },
+
         location: {
             type: String,
-            required: true
+            default: ''
+        },
+
+        locationDetails: {
+            state: { type: String, default: '' },
+            stateLgdCode: { type: String, default: '' },
+            district: { type: String, default: '' },
+            districtLgdCode: { type: String, default: '' },
+            subdistrict: { type: String, default: '' },
+            subdistrictLgdCode: { type: String, default: '' },
+            village: { type: String, default: '' },
+            villageLgdCode: { type: String, default: '' }
         }
     },
     {

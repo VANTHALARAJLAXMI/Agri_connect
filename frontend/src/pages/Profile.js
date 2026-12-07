@@ -18,28 +18,26 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../context/LanguageContext";
+import { getSessionUser, logoutSession, requestJson, saveSession } from "../services/api";
 import "../styles/Profile.css";
 
 function Profile() {
   const { language, changeLanguage } = useLanguage();
   const te = language === "te";
 
-  const savedUser = JSON.parse(
-    localStorage.getItem("agriCurrentUser") ||
-    sessionStorage.getItem("agriCurrentUser") ||
-    "null"
-  );
+  const savedUser = getSessionUser();
 
   const [profile, setProfile] = useState({
-    fullName: savedUser?.fullName || "",
+    fullName: savedUser?.name || savedUser?.fullName || "",
     email: savedUser?.email || "",
     phone: savedUser?.phone || "",
-    village: savedUser?.village || "",
-    address: savedUser?.address || ""
+    village: savedUser?.locationDetails?.village || "",
+    address: savedUser?.location || ""
   });
 
   const [photo, setPhoto] = useState(savedUser?.photo || "");
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setProfile({
@@ -62,44 +60,32 @@ function Profile() {
     }
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-
-    const updatedUser = {
-      ...savedUser,
-      ...profile,
-      photo
-    };
-
-    const currentLocalUser = localStorage.getItem("agriCurrentUser");
-
-    if (currentLocalUser) {
-      localStorage.setItem(
-        "agriCurrentUser",
-        JSON.stringify(updatedUser)
-      );
-    } else {
-      sessionStorage.setItem(
-        "agriCurrentUser",
-        JSON.stringify(updatedUser)
-      );
-    }
-
-    const users = JSON.parse(localStorage.getItem("agriUsers") || "[]");
-
-    const updatedUsers = users.map((user) =>
-      user.email === savedUser?.email
-        ? { ...user, ...profile, photo }
-        : user
-    );
-
-    localStorage.setItem("agriUsers", JSON.stringify(updatedUsers));
-
-    setMessage(
-      te
+    setError("");
+    setMessage("");
+    try {
+      const { user } = await requestJson("/api/auth/profile", {
+        method: "PATCH",
+        body: { name: profile.fullName, phone: profile.phone }
+      });
+      saveSession(user, Boolean(localStorage.getItem("agriCurrentUser")));
+      setMessage(te
         ? "ప్రొఫైల్ విజయవంతంగా అప్‌డేట్ చేయబడింది!"
-        : "Profile updated successfully!"
-    );
+        : "Profile updated successfully!");
+    } catch (saveError) {
+      setError(saveError.message);
+    }
+  };
+
+  const handleLogout = async () => {
+    setError("");
+    try {
+      await logoutSession();
+      window.location.assign("/login");
+    } catch (logoutError) {
+      setError(logoutError.message);
+    }
   };
 
   return (
@@ -139,10 +125,12 @@ function Profile() {
             {te ? "ఆర్డర్లు" : "Orders"}
           </Link>
 
-          <Link to="/earnings" className="profile-nav-link">
-            <Wallet size={19} />
-            {te ? "ఆదాయం" : "Earnings"}
-          </Link>
+          {savedUser?.role === "farmer" && (
+            <Link to="/earnings" className="profile-nav-link">
+              <Wallet size={19} />
+              {te ? "ఆదాయం" : "Earnings"}
+            </Link>
+          )}
 
           <Link to="/profile" className="profile-nav-link active">
             <User size={19} />
@@ -152,10 +140,10 @@ function Profile() {
         </nav>
 
         <div className="profile-sidebar-bottom">
-          <Link to="/login" className="profile-logout">
+          <button type="button" className="profile-logout" onClick={handleLogout}>
             <LogOut size={19} />
             {te ? "లాగ్అవుట్" : "Logout"}
-          </Link>
+          </button>
         </div>
 
       </aside>
@@ -288,9 +276,7 @@ function Profile() {
                     type="email"
                     name="email"
                     value={profile.email}
-                    onChange={handleChange}
-                    placeholder={te ? "మీ ఈమెయిల్ నమోదు చేయండి" : "Enter your email"}
-                    required
+                    readOnly
                   />
                 </div>
               </div>
@@ -321,8 +307,7 @@ function Profile() {
                     type="text"
                     name="village"
                     value={profile.village}
-                    onChange={handleChange}
-                    placeholder={te ? "గ్రామం పేరు నమోదు చేయండి" : "Enter village name"}
+                    readOnly
                   />
                 </div>
               </div>
@@ -333,8 +318,7 @@ function Profile() {
                 <textarea
                   name="address"
                   value={profile.address}
-                  onChange={handleChange}
-                  placeholder={te ? "మీ పూర్తి చిరునామా నమోదు చేయండి" : "Enter your complete address"}
+                  readOnly
                   rows="4"
                 />
               </div>
@@ -346,6 +330,7 @@ function Profile() {
                 {message}
               </div>
             )}
+            {error && <div role="alert" className="profile-error-message">{error}</div>}
 
             <div className="profile-form-actions">
               <button type="submit" className="profile-save-btn">

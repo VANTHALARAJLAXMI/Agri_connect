@@ -1,5 +1,7 @@
 
 import React, { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
+import PublicNavbar from "../components/PublicNavbar";
 import "./Market.css";
 
 const cropData = [
@@ -66,7 +68,8 @@ const cropData = [
   { nameEn: "Pineapple", nameTe: "అనాసపండు", price: null, category: "fruits", icon: "🍍" }
 ];
 
-function Market({ language = "en" }) {
+function Market() {
+  const { language } = useLanguage();
   const [search, setSearch] = useState("");
   const [selectedCrop, setSelectedCrop] = useState(null);
   const [category, setCategory] = useState("all");
@@ -131,7 +134,9 @@ function Market({ language = "en" }) {
   };
 
   return (
-    <div className="market-page">
+    <>
+      <PublicNavbar />
+      <div className="market-page">
 
       <div className="market-hero">
         <div>
@@ -273,7 +278,8 @@ function Market({ language = "en" }) {
 
       <p className="market-disclaimer">{t.note}</p>
 
-    </div>
+      </div>
+    </>
   );
 }
 

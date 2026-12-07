@@ -35,6 +35,9 @@ node_modules/
 build/
 dist/
 
+# Uploaded product images
+backend/uploads/
+
 # Logs
 npm-debug.log*
 >>>>>>> d43d001495f50c538b8802abfd8c3a8666f355a6

@@ -9,6 +9,12 @@ const Farmer = require('../models/Farmer');
 const Crop = require('../models/Crop');
 const MarketPrice = require('../models/MarketPrice');
 const Scheme = require('../models/Scheme');
+const Location = require('../models/Location');
+const Product = require('../models/Product');
+const Order = require('../models/Order');
+const Advisory = require('../models/Advisory');
+const CropReport = require('../models/CropReport');
+const indiaStates = require('./indiaStates');
 
 const initializeDatabase = async () => {
     try {
@@ -20,11 +26,15 @@ const initializeDatabase = async () => {
             Farmer,
             Crop,
             MarketPrice,
-            Scheme
+            Scheme,
+            Location,
+            Product,
+            Order,
+            Advisory,
+            CropReport
         ];
 
         for (const Model of models) {
-            await Model.createCollection();
             await Model.createIndexes();
 
             console.log(
@@ -32,6 +42,27 @@ const initializeDatabase = async () => {
             );
         }
 
+        await Location.bulkWrite(
+            indiaStates.map((state) => ({
+                updateOne: {
+                    filter: { level: 'state', state, name: state },
+                    update: {
+                        $setOnInsert: {
+                            level: 'state',
+                            name: state,
+                            state,
+                            district: '',
+                            subdistrict: '',
+                            source: 'legacy',
+                            isActive: true
+                        }
+                    },
+                    upsert: true
+                }
+            }))
+        );
+
+        console.log('India state and union territory options initialized');
         console.log('All collections created successfully');
 
     } catch (error) {

@@ -1,7 +1,33 @@
 
 const express = require('express');
+const {
+    getWeatherByCoordinates,
+    searchWeatherLocations
+} = require('../services/weatherService');
 
 const router = express.Router();
+
+router.get('/locations', async (req, res) => {
+    const name = typeof req.query.name === 'string' ? req.query.name.trim() : '';
+
+    if (name.length < 2 || name.length > 100) {
+        return res.status(400).json({
+            success: false,
+            message: 'Enter a location name between 2 and 100 characters'
+        });
+    }
+
+    try {
+        const locations = await searchWeatherLocations(name);
+        return res.status(200).json({ success: true, locations });
+    } catch (error) {
+        console.error('Weather location search error:', error.message);
+        return res.status(502).json({
+            success: false,
+            message: 'Unable to search for locations right now'
+        });
+    }
+});
 
 // GET weather by latitude and longitude
 router.get('/', async (req, res) => {
@@ -31,54 +57,8 @@ router.get('/', async (req, res) => {
             });
         }
 
-        // Request weather data from Open-Meteo
-        const weatherURL = new URL(
-            'https://api.open-meteo.com/v1/forecast'
-        );
-
-        weatherURL.search = new URLSearchParams({
-            latitude: String(lat),
-            longitude: String(lon),
-            current: [
-                'temperature_2m',
-                'relative_humidity_2m',
-                'apparent_temperature',
-                'precipitation',
-                'rain',
-                'weather_code',
-                'wind_speed_10m'
-            ].join(','),
-            daily: [
-                'weather_code',
-                'temperature_2m_max',
-                'temperature_2m_min',
-                'precipitation_sum',
-                'precipitation_probability_max'
-            ].join(','),
-            forecast_days: '7',
-            timezone: 'auto'
-        }).toString();
-
-        const response = await fetch(weatherURL);
-
-        if (!response.ok) {
-            throw new Error(`Weather service returned ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        res.status(200).json({
-            success: true,
-            location: {
-                latitude: data.latitude,
-                longitude: data.longitude,
-                timezone: data.timezone
-            },
-            currentWeather: data.current,
-            currentUnits: data.current_units,
-            forecast: data.daily,
-            forecastUnits: data.daily_units
-        });
+        const weather = await getWeatherByCoordinates(lat, lon);
+        return res.status(200).json({ success: true, ...weather });
 
     } catch (error) {
         console.error('Weather API error:', error.message);

@@ -1,6 +1,8 @@
 
 const express = require('express');
 const Crop = require('../models/Crop');
+const authMiddleware = require('../middleware/authMiddleware');
+const { requireRole } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -51,7 +53,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST add a new crop
-router.post('/', async (req, res) => {
+router.post('/', authMiddleware, requireRole('admin'), async (req, res) => {
     try {
         const {
             cropName,

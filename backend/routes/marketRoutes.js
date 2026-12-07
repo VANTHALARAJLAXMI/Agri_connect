@@ -1,6 +1,8 @@
 
 const express = require('express');
 const MarketPrice = require('../models/MarketPrice');
+const authMiddleware = require('../middleware/authMiddleware');
+const { requireRole } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -50,7 +52,7 @@ router.get('/crop/:cropName', async (req, res) => {
 });
 
 // POST add a market price
-router.post('/', async (req, res) => {
+router.post('/', authMiddleware, requireRole('admin'), async (req, res) => {
     try {
         const {
             cropName,
@@ -90,6 +92,36 @@ router.post('/', async (req, res) => {
             success: false,
             message: 'Failed to add market price'
         });
+    }
+});
+
+router.patch('/:id', authMiddleware, requireRole('admin'), async (req, res) => {
+    try {
+        const fields = ['cropName', 'marketName', 'price', 'unit', 'date'];
+        const updates = {};
+        fields.forEach((field) => {
+            if (req.body[field] !== undefined) updates[field] = req.body[field];
+        });
+        const price = await MarketPrice.findByIdAndUpdate(
+            req.params.id,
+            { $set: updates },
+            { new: true, runValidators: true }
+        );
+        if (!price) return res.status(404).json({ message: 'Market price not found' });
+        return res.json({ marketPrice: price });
+    } catch (error) {
+        console.error('Update market price error:', error.message);
+        return res.status(400).json({ message: 'Unable to update market price' });
+    }
+});
+
+router.delete('/:id', authMiddleware, requireRole('admin'), async (req, res) => {
+    try {
+        const price = await MarketPrice.findByIdAndDelete(req.params.id);
+        if (!price) return res.status(404).json({ message: 'Market price not found' });
+        return res.json({ message: 'Market price removed' });
+    } catch (error) {
+        return res.status(400).json({ message: 'Unable to remove market price' });
     }
 });
 

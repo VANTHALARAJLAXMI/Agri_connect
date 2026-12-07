@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Sprout,
   Mail,
@@ -12,12 +12,17 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../context/LanguageContext";
+import { requestJson, saveSession } from "../services/api";
 import "../styles/Login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { language, changeLanguage } = useLanguage();
   const te = language === "te";
+  const isAdminLogin = location.pathname === "/admin/login";
+  const isOfficerLogin = location.pathname === "/officer/login";
+  const isProvisionedLogin = isAdminLogin || isOfficerLogin;
 
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -35,45 +40,33 @@ function Login() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
-    const users = JSON.parse(localStorage.getItem("agriUsers") || "[]");
-
-    const user = users.find(
-      (item) =>
-        item.email.toLowerCase() === formData.email.toLowerCase() &&
-        item.password === formData.password
-    );
-
-    if (!user) {
-      setError(
-        te
-          ? "చెల్లని ఈమెయిల్ లేదా పాస్‌వర్డ్. దయచేసి మళ్లీ ప్రయత్నించండి."
-          : "Invalid email or password. Please try again."
+    try {
+      const { user } = await requestJson(
+        isAdminLogin
+          ? "/api/auth/admin/login"
+          : isOfficerLogin
+            ? "/api/auth/officer/login"
+            : "/api/auth/login",
+        { method: "POST", body: { ...formData, rememberMe } }
       );
-      return;
+      saveSession(user, rememberMe);
+      navigate(user.role === "admin"
+        ? "/admin"
+        : user.role === "officer"
+          ? "/officer"
+          : user.role === "buyer"
+            ? "/buyer"
+            : "/dashboard");
+    } catch (loginError) {
+      setError(loginError.message);
     }
-
-    const loginUser = {
-      fullName: user.fullName,
-      email: user.email,
-      phone: user.phone,
-      village: user.village
-    };
-
-    if (rememberMe) {
-      localStorage.setItem("agriCurrentUser", JSON.stringify(loginUser));
-    } else {
-      sessionStorage.setItem("agriCurrentUser", JSON.stringify(loginUser));
-    }
-
-    navigate("/dashboard");
   };
 
   return (
-    <div className="login-page">
+    <div className={`login-page${isAdminLogin ? " login-page--admin" : isOfficerLogin ? " login-page--officer" : ""}`}>
 
       {/* LEFT PANEL */}
       <div className="login-left">
@@ -87,39 +80,51 @@ function Login() {
 
           <span className="login-tag">
             <Tractor size={17} />
-            {te
-              ? "మీ వ్యవసాయ ప్రయాణం ఇక్కడ ప్రారంభమవుతుంది"
-              : "YOUR FARMING JOURNEY STARTS HERE"}
+            {isAdminLogin
+              ? (te ? "నిర్వాహక ప్రవేశం" : "ADMINISTRATOR ACCESS")
+              : isOfficerLogin
+                ? (te ? "వ్యవసాయ అధికారి ప్రవేశం" : "AGRICULTURE OFFICER ACCESS")
+              : te
+                ? "మీ వ్యవసాయ ప్రయాణం ఇక్కడ ప్రారంభమవుతుంది"
+                : "YOUR FARMING JOURNEY STARTS HERE"}
           </span>
 
           <h1>
-            {te ? "తిరిగి స్వాగతం," : "Welcome Back,"}
+            {isAdminLogin
+              ? (te ? "నిర్వాహక స్వాగతం," : "Administrator Sign In,")
+              : isOfficerLogin
+                ? (te ? "అధికారి స్వాగతం," : "Officer Sign In,")
+              : te ? "తిరిగి స్వాగతం," : "Welcome Back,"}
             <br />
-            <span>{te ? "రైతు!" : "Farmer!"}</span>
+            <span>{isProvisionedLogin ? "AgriConnect" : te ? "రైతు!" : "Farmer!"}</span>
           </h1>
 
           <p>
-            {te
-              ? "మీ AgriConnect ఖాతాలోకి లాగిన్ అయి మెరుగైన వ్యవసాయ అవకాశాలను అన్వేషించండి."
-              : "Login to your AgriConnect account and explore smarter agricultural opportunities."}
+            {isAdminLogin
+              ? (te ? "నిర్వాహక ఖాతాతో కొనసాగించండి." : "Sign in with your provisioned administrator account.")
+              : isOfficerLogin
+                ? (te ? "నిర్వాహకుడు సృష్టించిన వ్యవసాయ అధికారి ఖాతాతో ప్రవేశించండి." : "Sign in with the agriculture officer account created by an administrator.")
+              : te
+                ? "మీ AgriConnect ఖాతాలోకి లాగిన్ అయి మెరుగైన వ్యవసాయ అవకాశాలను అన్వేషించండి."
+                : "Login to your AgriConnect account and explore smarter agricultural opportunities."}
           </p>
 
-          <div className="login-benefits">
-            <div>
-              <ShieldCheck />
-              {te ? "సురక్షిత రైతు ప్రవేశం" : "Secure Farmer Access"}
+          {!isProvisionedLogin && (
+            <div className="login-benefits">
+              <div>
+                <ShieldCheck />
+                {te ? "సురక్షిత రైతు ప్రవేశం" : "Secure Farmer Access"}
+              </div>
+              <div>
+                <ShieldCheck />
+                {te ? "స్మార్ట్ వ్యవసాయ సేవలు" : "Smart Agriculture Services"}
+              </div>
+              <div>
+                <ShieldCheck />
+                {te ? "కొనుగోలుదారులతో అనుసంధానం" : "Connect With Buyers"}
+              </div>
             </div>
-
-            <div>
-              <ShieldCheck />
-              {te ? "స్మార్ట్ వ్యవసాయ సేవలు" : "Smart Agriculture Services"}
-            </div>
-
-            <div>
-              <ShieldCheck />
-              {te ? "కొనుగోలుదారులతో అనుసంధానం" : "Connect With Buyers"}
-            </div>
-          </div>
+          )}
 
         </div>
 
@@ -166,11 +171,19 @@ function Login() {
 
           <div className="login-heading">
             <span>
-              {te ? "తిరిగి స్వాగతం" : "WELCOME BACK"}
+              {isAdminLogin
+                ? (te ? "నిర్వాహక లాగిన్" : "ADMIN LOGIN")
+                : isOfficerLogin
+                  ? (te ? "వ్యవసాయ అధికారి లాగిన్" : "AGRICULTURE OFFICER LOGIN")
+                : te ? "తిరిగి స్వాగతం" : "WELCOME BACK"}
             </span>
 
             <h2>
-              {te ? "మీ ఖాతాలోకి లాగిన్ అవ్వండి" : "Login to Your Account"}
+              {isAdminLogin
+                ? (te ? "నిర్వాహక ఖాతాలోకి లాగిన్ అవ్వండి" : "Admin Sign In")
+                : isOfficerLogin
+                  ? (te ? "వ్యవసాయ అధికారి ఖాతాలోకి లాగిన్ అవ్వండి" : "Agriculture Officer Sign In")
+                : te ? "మీ ఖాతాలోకి లాగిన్ అవ్వండి" : "Login to Your Account"}
             </h2>
 
             <p>
@@ -233,7 +246,7 @@ function Login() {
               </div>
             </div>
 
-            <div className="login-options">
+            {!isProvisionedLogin && <div className="login-options">
 
               <label className="remember-label">
                 <input
@@ -249,10 +262,10 @@ function Login() {
                 {te ? "పాస్‌వర్డ్ మర్చిపోయారా?" : "Forgot Password?"}
               </Link>
 
-            </div>
+            </div>}
 
             {error && (
-              <div className="login-error">
+              <div className="login-error" role="alert">
                 {error}
               </div>
             )}
@@ -262,13 +275,26 @@ function Login() {
               <ArrowRight size={18} />
             </button>
 
-            <p className="login-register-link">
-              {te ? "మీకు ఖాతా లేదా?" : "Don't have an account?"}
-
-              <Link to="/register">
-                {te ? " ఖాతాను సృష్టించండి" : " Create Account"}
-              </Link>
-            </p>
+            {isProvisionedLogin ? (
+              <p className="login-register-link">
+                <Link to="/login">{te ? "సాధారణ లాగిన్" : "Farmer / Buyer Login"}</Link>
+              </p>
+            ) : (
+              <>
+                <p className="login-register-link">
+                  {te ? "మీకు ఖాతా లేదా?" : "Don't have an account?"}
+                  <Link to="/register">
+                    {te ? " ఖాతాను సృష్టించండి" : " Create Account"}
+                  </Link>
+                </p>
+                <p className="login-register-link">
+                  <Link to="/admin/login">{te ? "నిర్వాహక లాగిన్" : "Admin Login"}</Link>
+                </p>
+                <p className="login-register-link">
+                  <Link to="/officer/login">{te ? "వ్యవసాయ అధికారి లాగిన్" : "Agriculture Officer Login"}</Link>
+                </p>
+              </>
+            )}
 
           </form>
 
