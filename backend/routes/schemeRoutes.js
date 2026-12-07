@@ -1,6 +1,8 @@
 
 const express = require('express');
 const Scheme = require('../models/Scheme');
+const authMiddleware = require('../middleware/authMiddleware');
+const { requireRole } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -51,7 +53,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST add a new government scheme
-router.post('/', async (req, res) => {
+router.post('/', authMiddleware, requireRole('admin'), async (req, res) => {
     try {
         const {
             schemeName,
@@ -91,6 +93,42 @@ router.post('/', async (req, res) => {
             success: false,
             message: 'Failed to add scheme'
         });
+    }
+});
+
+router.patch('/:id', authMiddleware, requireRole('admin'), async (req, res) => {
+    try {
+        const fields = [
+            'schemeName',
+            'description',
+            'eligibility',
+            'benefits',
+            'applicationLink'
+        ];
+        const updates = {};
+        fields.forEach((field) => {
+            if (req.body[field] !== undefined) updates[field] = req.body[field];
+        });
+        const scheme = await Scheme.findByIdAndUpdate(
+            req.params.id,
+            { $set: updates },
+            { new: true, runValidators: true }
+        );
+        if (!scheme) return res.status(404).json({ message: 'Scheme not found' });
+        return res.json({ scheme });
+    } catch (error) {
+        console.error('Update scheme error:', error.message);
+        return res.status(400).json({ message: 'Unable to update scheme' });
+    }
+});
+
+router.delete('/:id', authMiddleware, requireRole('admin'), async (req, res) => {
+    try {
+        const scheme = await Scheme.findByIdAndDelete(req.params.id);
+        if (!scheme) return res.status(404).json({ message: 'Scheme not found' });
+        return res.json({ message: 'Scheme removed' });
+    } catch (error) {
+        return res.status(400).json({ message: 'Unable to remove scheme' });
     }
 });
 

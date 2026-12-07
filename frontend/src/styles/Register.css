@@ -211,6 +211,17 @@
   font-size: 13px;
 }
 
+.register-success {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #b8dfc0;
+  background: #eaf7eb;
+  color: #236b3a;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 /* BUTTON */
 
 .register-submit {

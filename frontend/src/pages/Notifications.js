@@ -9,11 +9,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { getSessionUser } from "../services/api";
 import "../styles/Notifications.css";
 
 function Notifications() {
   const { language, changeLanguage } = useLanguage();
   const te = language === "te";
+  const user = getSessionUser();
 
   const [notifications, setNotifications] = useState([]);
 
@@ -57,9 +59,11 @@ function Notifications() {
             {te ? "ఆర్డర్లు" : "Orders"}
           </Link>
 
-          <Link to="/earnings">
-            {te ? "ఆదాయం" : "Earnings"}
-          </Link>
+          {user?.role === "farmer" && (
+            <Link to="/earnings">
+              {te ? "ఆదాయం" : "Earnings"}
+            </Link>
+          )}
 
           <Link to="/profile">
             {te ? "ప్రొఫైల్" : "Profile"}

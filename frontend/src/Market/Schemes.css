@@ -1,13 +1,23 @@
 
 .schemes-container {
   padding: 30px;
-  background: #f4f8f1;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(197, 232, 195, 0.5), transparent 34%),
+    radial-gradient(ellipse at 95% 70%, rgba(194, 224, 242, 0.52), transparent 38%),
+    linear-gradient(145deg, #eff8ed, #e8f3f7 65%, #f0f8ee);
   min-height: 100vh;
 }
 
 .schemes-header {
   text-align: center;
-  margin-bottom: 35px;
+  margin: 0 auto 35px;
+  padding: 38px 22px;
+  border: 1px solid #cfe2d2;
+  border-radius: 22px;
+  background:
+    linear-gradient(110deg, rgba(221, 241, 220, 0.95), rgba(216, 236, 243, 0.91)),
+    url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85") center / cover;
+  box-shadow: 0 12px 30px rgba(34, 86, 48, 0.08);
 }
 
 .schemes-header h1 {
@@ -17,7 +27,7 @@
 }
 
 .schemes-header p {
-  color: #666;
+  color: #536e5b;
   font-size: 16px;
 }
 
@@ -26,8 +36,9 @@
   max-width: 450px;
   padding: 13px 16px;
   margin-top: 20px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid #c6ddce;
+  border-radius: 12px;
+  background: rgba(248, 253, 248, 0.92);
   font-size: 15px;
   outline: none;
 }
@@ -43,19 +54,27 @@
 }
 
 .scheme-card {
-  background: white;
+  background: linear-gradient(145deg, #e6f4e3, #e3f0f7);
+  border: 1px solid #cfe0d4;
   padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(34, 86, 48, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .scheme-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 30px rgba(34, 86, 48, 0.14);
 }
 
 .scheme-icon {
-  font-size: 35px;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 16px;
+  background: #d7eddd;
+  font-size: 30px;
 }
 
 .scheme-card h2 {
@@ -65,19 +84,19 @@
 }
 
 .scheme-card p {
-  color: #555;
+  color: #536b5b;
   line-height: 1.6;
   min-height: 75px;
 }
 
 .scheme-card h4 {
-  color: #333;
+  color: #356342;
   margin: 18px 0;
 }
 
 .scheme-card a {
   display: inline-block;
-  background: #2e7d32;
+  background: #277947;
   color: white;
   text-decoration: none;
   padding: 10px 18px;
@@ -85,7 +104,7 @@
 }
 
 .scheme-card a:hover {
-  background: #1b5e20;
+  background: #185c38;
 }
 
 .no-schemes {

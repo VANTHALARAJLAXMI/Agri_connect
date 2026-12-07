@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Sprout,
@@ -17,30 +17,67 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../context/LanguageContext";
+import { getJson, requestJson, getSessionUser, logoutSession } from "../services/api";
 import "../styles/Orders.css";
 
 function Orders() {
   const { language, changeLanguage } = useLanguage();
   const te = language === "te";
+  const user = getSessionUser();
 
   const [search, setSearch] = useState("");
   const [orders, setOrders] = useState([]);
+  const [error, setError] = useState("");
 
-  const statusLabels = {
-    Pending: te ? "పెండింగ్" : "Pending",
-    Processing: te ? "ప్రాసెసింగ్" : "Processing",
-    Delivered: te ? "డెలివరీ అయింది" : "Delivered",
-    Cancelled: te ? "రద్దు చేయబడింది" : "Cancelled"
+  const handleLogout = async () => {
+    setError("");
+    try {
+      await logoutSession();
+      window.location.assign("/login");
+    } catch (logoutError) {
+      setError(logoutError.message);
+    }
   };
 
-  const updateStatus = (id, newStatus) => {
-    setOrders((previousOrders) =>
-      previousOrders.map((order) =>
-        order.id === id
-          ? { ...order, status: newStatus }
-          : order
-      )
-    );
+  const loadOrders = useCallback(async () => {
+    try {
+      setError("");
+      const result = await getJson("/api/orders");
+      setOrders(result.orders.map((order) => ({
+        ...order,
+        id: order._id,
+        customer: user?.role === "buyer" ? order.seller?.name : order.buyer?.name,
+        product: order.productName,
+        date: new Date(order.createdAt).toLocaleDateString(),
+        amount: order.totalAmount,
+        status: order.orderStatus
+      })));
+    } catch (loadError) {
+      setError(loadError.message);
+    }
+  }, [user?.role]);
+
+  useEffect(() => {
+    loadOrders();
+  }, [loadOrders]);
+
+  const statusLabels = {
+    confirmed: te ? "ధృవీకరించబడింది" : "Confirmed (demo paid)",
+    processing: te ? "ప్రాసెసింగ్" : "Processing",
+    completed: te ? "పూర్తయింది" : "Completed",
+    cancelled: te ? "రద్దు చేయబడింది" : "Cancelled / refunded"
+  };
+
+  const updateStatus = async (id, newStatus) => {
+    try {
+      await requestJson(`/api/orders/${id}/status`, {
+        method: "PATCH",
+        body: { status: newStatus }
+      });
+      await loadOrders();
+    } catch (updateError) {
+      setError(updateError.message);
+    }
   };
 
   const filteredOrders = orders.filter((order) =>
@@ -50,9 +87,9 @@ function Orders() {
   );
 
   const getStatusIcon = (status) => {
-    if (status === "Delivered") return <CheckCircle size={15} />;
-    if (status === "Processing") return <Truck size={15} />;
-    if (status === "Cancelled") return <XCircle size={15} />;
+    if (status === "completed") return <CheckCircle size={15} />;
+    if (status === "processing") return <Truck size={15} />;
+    if (status === "cancelled") return <XCircle size={15} />;
     return <Clock size={15} />;
   };
 
@@ -89,10 +126,12 @@ function Orders() {
             {te ? "ఆర్డర్లు" : "Orders"}
           </Link>
 
-          <Link to="/earnings" className="orders-nav-link">
-            <Wallet size={19} />
-            {te ? "ఆదాయం" : "Earnings"}
-          </Link>
+          {user?.role === "farmer" && (
+            <Link to="/earnings" className="orders-nav-link">
+              <Wallet size={19} />
+              {te ? "ఆదాయం" : "Earnings"}
+            </Link>
+          )}
 
           <Link to="/profile" className="orders-nav-link">
             <User size={19} />
@@ -101,10 +140,10 @@ function Orders() {
         </nav>
 
         <div className="orders-sidebar-bottom">
-          <Link to="/login" className="orders-logout">
+          <button type="button" className="orders-logout" onClick={handleLogout}>
             <LogOut size={19} />
             {te ? "లాగ్అవుట్" : "Logout"}
-          </Link>
+          </button>
         </div>
       </aside>
 
@@ -114,11 +153,15 @@ function Orders() {
             <span className="orders-breadcrumb">
               {te ? "డ్యాష్‌బోర్డ్ / ఆర్డర్లు" : "Dashboard / Orders"}
             </span>
-            <h1>{te ? "నా ఆర్డర్లు" : "My Orders"}</h1>
+            <h1>{user?.role === "buyer"
+              ? (te ? "నా కొనుగోళ్లు" : "My Purchases")
+              : (te ? "నా ఆర్డర్లు" : "My Orders")}</h1>
             <p>
               {te
                 ? "మీ కస్టమర్ ఆర్డర్లను నిర్వహించండి మరియు ట్రాక్ చేయండి."
-                : "Manage and track your customer orders."}
+                : user?.role === "buyer"
+                  ? "Track orders you placed with farmers."
+                  : "Manage and track your customer orders."}
             </p>
           </div>
 
@@ -153,24 +196,25 @@ function Orders() {
 
           <div className="orders-stat-card">
             <span>{te ? "పెండింగ్" : "Pending"}</span>
-            <h2>{orders.filter(o => o.status === "Pending").length}</h2>
+            <h2>{orders.filter(o => o.status === "confirmed").length}</h2>
             <Clock size={23} />
           </div>
 
           <div className="orders-stat-card">
             <span>{te ? "ప్రాసెసింగ్" : "Processing"}</span>
-            <h2>{orders.filter(o => o.status === "Processing").length}</h2>
+            <h2>{orders.filter(o => o.status === "processing").length}</h2>
             <Truck size={23} />
           </div>
 
           <div className="orders-stat-card">
             <span>{te ? "డెలివరీ అయినవి" : "Delivered"}</span>
-            <h2>{orders.filter(o => o.status === "Delivered").length}</h2>
+            <h2>{orders.filter(o => o.status === "completed").length}</h2>
             <CheckCircle size={23} />
           </div>
         </section>
 
         <section className="orders-content">
+          {error && <p role="alert" className="orders-note">{error}</p>}
           <div className="orders-content-heading">
             <div>
               <h2>{te ? "ఇటీవలి ఆర్డర్లు" : "Recent Orders"}</h2>
@@ -197,7 +241,9 @@ function Orders() {
               <thead>
                 <tr>
                   <th>{te ? "ఆర్డర్ ఐడి" : "Order ID"}</th>
-                  <th>{te ? "కస్టమర్" : "Customer"}</th>
+                  <th>{user?.role === "buyer"
+                    ? (te ? "రైతు" : "Farmer")
+                    : (te ? "కొనుగోలుదారు" : "Buyer")}</th>
                   <th>{te ? "ఉత్పత్తి" : "Product"}</th>
                   <th>{te ? "తేదీ" : "Date"}</th>
                   <th>{te ? "పరిమాణం" : "Quantity"}</th>
@@ -211,7 +257,7 @@ function Orders() {
                 {filteredOrders.map((order) => (
                   <tr key={order.id}>
                     <td className="orders-id">{order.id}</td>
-                    <td>{order.customer}</td>
+                    <td>{order.customer || (te ? "వినియోగదారు" : "Account")}</td>
                     <td>{order.product}</td>
                     <td>{order.date}</td>
                     <td>{order.quantity}</td>
@@ -219,24 +265,23 @@ function Orders() {
                       ₹{order.amount.toLocaleString("en-IN")}
                     </td>
                     <td>
-                      <span className={`orders-status ${order.status.toLowerCase()}`}>
+                      <span className={`orders-status ${order.status}`}>
                         {getStatusIcon(order.status)}
                         {statusLabels[order.status]}
                       </span>
                     </td>
                     <td>
-                      <select
-                        className="orders-status-select"
-                        value={order.status}
-                        onChange={(e) =>
-                          updateStatus(order.id, e.target.value)
-                        }
-                      >
-                        <option value="Pending">{statusLabels.Pending}</option>
-                        <option value="Processing">{statusLabels.Processing}</option>
-                        <option value="Delivered">{statusLabels.Delivered}</option>
-                        <option value="Cancelled">{statusLabels.Cancelled}</option>
-                      </select>
+                      {user?.role === "farmer" && ["confirmed", "processing"].includes(order.status) ? (
+                        <select
+                          className="orders-status-select agri-select"
+                          value={order.status}
+                          onChange={(e) => updateStatus(order.id, e.target.value)}
+                        >
+                          <option value="confirmed">{statusLabels.confirmed}</option>
+                          <option value="processing">{statusLabels.processing}</option>
+                          <option value="completed">{statusLabels.completed}</option>
+                        </select>
+                      ) : statusLabels[order.status]}
                     </td>
                   </tr>
                 ))}

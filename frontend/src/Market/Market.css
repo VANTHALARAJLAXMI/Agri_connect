@@ -11,7 +11,10 @@
   width: 100%;
   min-height: 100vh;
   padding: 25px 3%;
-  background: #f4f8f2;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(196, 232, 198, 0.45), transparent 34%),
+    radial-gradient(ellipse at 90% 68%, rgba(190, 223, 242, 0.5), transparent 38%),
+    linear-gradient(145deg, #eff8ed, #e8f3f7 65%, #f0f8ee);
   font-family: Arial, "Noto Sans Telugu", sans-serif;
   color: #203b29;
 }
@@ -23,7 +26,9 @@
   min-height: 190px;
   padding: 35px 40px;
   border-radius: 18px;
-  background: linear-gradient(120deg, #14532d, #16834c, #20a464);
+  background:
+    linear-gradient(100deg, rgba(18, 83, 47, 0.94), rgba(30, 123, 80, 0.78), rgba(39, 130, 143, 0.66)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85") center 48% / cover;
   color: white;
 
   display: flex;
@@ -105,8 +110,8 @@
   gap: 12px;
   padding: 0 16px;
 
-  background: white;
-  border: 1px solid #dce8dd;
+  background: #e9f4f3;
+  border: 1px solid #c9dfd6;
   border-radius: 10px;
 
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
@@ -150,7 +155,7 @@
   padding: 10px 18px;
   border: 1px solid #cfe1d1;
   border-radius: 25px;
-  background: white;
+  background: #e6f2f1;
   color: #28643b;
   font-size: 13px;
   font-weight: 600;
@@ -195,8 +200,8 @@
 .crop-card {
   min-width: 0;
   padding: 24px 22px;
-  background: white;
-  border: 1px solid #e6eee5;
+  background: linear-gradient(145deg, #e5f3e3, #e3f0f7);
+  border: 1px solid #cfe2d4;
   border-radius: 15px;
 
   box-shadow: 0 4px 15px rgba(26, 66, 35, 0.06);
@@ -221,9 +226,9 @@
 }
 
 .crop-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(26, 90, 45, 0.12);
-  border-color: #c8e4cd;
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 18px 34px rgba(26, 90, 45, 0.16);
+  border-color: #93c6a1;
 }
 
 /* CROP ICON */

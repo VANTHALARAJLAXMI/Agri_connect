@@ -1,0 +1,625 @@
+.role-dashboard {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100vh;
+  color: var(--agri-ink, #24352A);
+}
+
+.role-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  min-height: 540px;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 16px 18px;
+  background: linear-gradient(180deg, var(--agri-white, #FFFFFF), var(--agri-light-green, #E8F5E9));
+  color: var(--agri-dark-green, #14532D);
+  box-shadow: 8px 0 30px rgba(20, 83, 45, 0.08);
+  z-index: 3;
+}
+
+.role-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.role-sidebar-brand-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 13px;
+  background: var(--agri-light-green, #E8F5E9);
+}
+
+.role-sidebar-brand strong,
+.role-sidebar-brand small,
+.role-sidebar-user strong,
+.role-sidebar-user small {
+  display: block;
+}
+
+.role-sidebar-brand strong {
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.role-sidebar-brand small {
+  margin-top: 3px;
+  color: var(--agri-muted, #64756A);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.role-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 10px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 14px;
+  background: var(--agri-white, #FFFFFF);
+}
+
+.role-sidebar-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7eddb;
+  color: var(--agri-dark-green, #14532D);
+  font-weight: 800;
+}
+
+.role-sidebar-user {
+  min-width: 0;
+}
+
+.role-sidebar-user strong,
+.role-sidebar-user small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-sidebar-user strong {
+  font-size: 13px;
+}
+
+.role-sidebar-user small {
+  margin-top: 3px;
+  color: var(--agri-muted, #64756A);
+  font-size: 11px;
+}
+
+.role-sidebar-nav {
+  display: grid;
+  gap: 7px;
+}
+
+.role-sidebar-link,
+.role-sidebar-logout {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--agri-dark-green, #14532D);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.role-sidebar-link:hover,
+.role-sidebar-link.active {
+  border-color: var(--agri-border, #D1E2D3);
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-dark-green, #14532D);
+}
+
+.role-sidebar-link.active {
+  box-shadow: 0 6px 16px rgba(20, 83, 45, 0.1);
+}
+
+.role-sidebar-link > span:nth-child(2) {
+  flex: 1;
+}
+
+.role-sidebar-count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-dark-green, #14532D);
+  font-size: 11px;
+}
+
+.role-sidebar-logout {
+  margin-top: auto;
+  border-color: var(--agri-border, #D1E2D3);
+  color: var(--agri-dark-green, #14532D);
+}
+
+.role-sidebar-logout:hover {
+  background: var(--agri-light-green, #E8F5E9);
+}
+
+.role-dashboard-content {
+  min-width: 0;
+  padding: 28px clamp(18px, 3vw, 42px) 48px;
+}
+
+.buyer-dashboard-content {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.buyer-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.7fr) repeat(4, minmax(110px, 1fr)) minmax(130px, 1fr) auto auto;
+  align-items: end;
+  gap: 12px;
+  margin: 18px 0 22px;
+  padding: 18px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 16px;
+  background: var(--agri-white, #FFFFFF);
+  box-shadow: var(--agri-card-shadow, 0 10px 26px rgba(20, 83, 45, 0.08));
+}
+
+.buyer-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: var(--agri-dark-green, #14532D);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.buyer-filter-field input,
+.buyer-filter-field select,
+.buyer-address-field input {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 10px;
+  background: var(--agri-white, #FFFFFF);
+  color: var(--agri-ink, #24352A);
+  font: inherit;
+  font-size: 14px;
+}
+
+.buyer-filter-field input:focus,
+.buyer-filter-field select:focus,
+.buyer-address-field input:focus {
+  border-color: var(--agri-primary, #228B45);
+  box-shadow: 0 0 0 3px var(--agri-ring, rgba(34, 139, 69, 0.18));
+  outline: none;
+}
+
+.buyer-filter-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--agri-primary, #228B45);
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.buyer-filter-reset {
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 10px;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-dark-green, #14532D);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.buyer-filter-reset:hover {
+  background: var(--agri-light-green, #E8F5E9);
+}
+
+.buyer-filter-submit:hover {
+  filter: brightness(0.95);
+}
+
+.buyer-address-field {
+  display: grid;
+  max-width: 580px;
+  gap: 7px;
+  margin: 16px 0 20px;
+  color: var(--agri-dark-green, #14532D);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.buyer-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.buyer-section-heading h2 {
+  margin: 0;
+  color: #174b37;
+}
+
+.buyer-section-heading span {
+  color: #657b7a;
+  font-size: 13px;
+}
+
+.buyer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.buyer-success-message,
+.buyer-error-message {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 11px;
+}
+
+.buyer-success-message {
+  border: 1px solid #bfdcc1;
+  background: #e4f4e2;
+  color: #28683d;
+}
+
+.buyer-error-message {
+  border: 1px solid #edc5bf;
+  background: #fff0ed;
+  color: #974334;
+}
+
+.buyer-marketplace-panel,
+.buyer-cart-card,
+.buyer-orders-card {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 18px;
+  background: var(--agri-white, #FFFFFF);
+  box-shadow: var(--agri-card-shadow, 0 10px 26px rgba(20, 83, 45, 0.08));
+}
+
+.buyer-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr));
+  gap: 18px;
+}
+
+.buyer-product-card {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.06);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.buyer-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(41, 91, 104, 0.13);
+}
+
+.buyer-product-card > img,
+.buyer-product-image-fallback {
+  width: 100%;
+  height: 174px;
+  object-fit: cover;
+  border-radius: 11px;
+  background: var(--agri-light-green, #E8F5E9);
+}
+
+.buyer-product-image-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--agri-dark-green, #14532D);
+  font-weight: 800;
+}
+
+.buyer-product-category {
+  color: var(--agri-primary, #228B45);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.buyer-product-card h3 {
+  margin: 0;
+  color: var(--agri-dark-green, #14532D);
+  font-size: 18px;
+}
+
+.buyer-product-card p {
+  margin: 0;
+  color: var(--agri-muted, #64756A);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.buyer-product-card > strong {
+  color: var(--agri-primary, #228B45);
+  font-size: 17px;
+}
+
+.buyer-quantity-field {
+  display: grid;
+  gap: 6px;
+  color: var(--agri-dark-green, #14532D);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.buyer-quantity-field input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 9px;
+  background: var(--agri-white, #FFFFFF);
+  color: var(--agri-ink, #24352A);
+  font: inherit;
+}
+
+.buyer-add-button {
+  min-height: 43px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--agri-primary, #228B45);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.buyer-add-button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.buyer-add-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.buyer-cart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dfe9ec;
+}
+
+.buyer-cart-row button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d7bec0;
+  border-radius: 8px;
+  background: #fff5f4;
+  color: #954640;
+  font: inherit;
+  cursor: pointer;
+}
+
+.buyer-cart-total {
+  display: block;
+  margin-top: 20px;
+  color: #174b37;
+  font-size: 18px;
+}
+
+.buyer-checkout-button {
+  min-width: 180px;
+}
+
+.buyer-orders-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.buyer-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 17px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 13px;
+  background: var(--agri-white, #FFFFFF);
+}
+
+.buyer-order-row p {
+  margin: 5px 0 0;
+  color: #657b7a;
+  font-size: 13px;
+}
+
+.buyer-order-status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e3f2e7;
+  color: #24633d;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.buyer-empty-state {
+  padding: 26px;
+  border: 1px dashed #b9d1da;
+  border-radius: 14px;
+  color: #657b7a;
+  text-align: center;
+}
+
+.role-dashboard .admin-header,
+.role-dashboard .officer-header,
+.role-dashboard .buyer-header {
+  width: auto;
+  margin: 0 0 20px;
+}
+
+.role-dashboard .officer-stats,
+.role-dashboard .officer-panel,
+.role-dashboard .officer-alert,
+.role-dashboard .officer-success {
+  width: 100%;
+}
+
+.role-dashboard .officer-panel {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 1100px) {
+  .buyer-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .role-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .role-sidebar {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .role-sidebar-profile {
+    display: none;
+  }
+
+  .role-sidebar-nav {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .role-sidebar-link {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0 13px;
+  }
+
+  .role-sidebar-logout {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: auto;
+    min-height: 40px;
+    margin: 0;
+  }
+
+  .role-dashboard-content {
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .role-sidebar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .role-sidebar-brand {
+    padding-right: 100px;
+  }
+
+  .role-sidebar-logout {
+    right: 12px;
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .role-dashboard-content {
+    padding: 16px 13px 34px;
+  }
+
+  .buyer-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+
+  .buyer-filter-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .buyer-filter-submit,
+  .buyer-filter-reset {
+    grid-column: 1 / -1;
+  }
+
+  .buyer-order-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .buyer-cart-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-sidebar-link,
+  .role-sidebar-logout {
+    transition: none;
+  }
+
+  .buyer-product-card {
+    transition: none;
+  }
+}

@@ -383,23 +383,23 @@
 }
 
 .stat-icon.green {
-  background: #e2f5e6;
-  color: #25954b;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .stat-icon.orange {
-  background: #fff0df;
-  color: #e58b36;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .stat-icon.blue {
-  background: #e5f0ff;
-  color: #4d8fe0;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .stat-icon.purple {
-  background: #f0eaff;
-  color: #8765d7;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .stat-info {
@@ -433,6 +433,143 @@
   top: 18px;
   right: 15px;
   color: #a3b3a6;
+}
+
+/* FARMER WEATHER */
+
+.farmer-weather-widget {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 25px;
+  padding: 22px 25px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 15px;
+  background: linear-gradient(115deg, var(--agri-light-green, #E8F5E9), #fff 75%);
+}
+
+.weather-widget-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--agri-primary, #228B45);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.weather-widget-copy h3 {
+  margin: 9px 0 5px;
+  color: var(--agri-dark-green, #14532D);
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px;
+}
+
+.weather-widget-copy > p {
+  margin: 0;
+  color: var(--agri-muted, #64756A);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.weather-widget-copy .weather-widget-error {
+  margin-top: 8px;
+  color: #b42318;
+}
+
+.weather-widget-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.weather-widget-actions button,
+.weather-widget-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--agri-dark-green, #14532D);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.weather-widget-actions button {
+  border-color: var(--agri-primary, #228B45);
+  background: var(--agri-primary, #228B45);
+  color: #fff;
+}
+
+.weather-widget-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.weather-widget-results {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 15px 19px;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.weather-widget-temperature,
+.weather-widget-metrics,
+.weather-widget-metrics span {
+  display: flex;
+  align-items: center;
+}
+
+.weather-widget-temperature {
+  gap: 10px;
+  color: var(--agri-primary, #228B45);
+}
+
+.weather-widget-temperature strong {
+  color: var(--agri-dark-green, #14532D);
+  font-family: 'Outfit', sans-serif;
+  font-size: 25px;
+}
+
+.weather-widget-condition {
+  margin: 8px 0 0;
+  color: var(--agri-dark-green, #14532D);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.weather-widget-metrics {
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.weather-widget-metrics span {
+  gap: 6px;
+  color: var(--agri-muted, #64756A);
+  font-size: 11px;
+}
+
+.weather-widget-empty {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: var(--agri-muted, #64756A);
+  font-size: 11px;
+  text-align: center;
 }
 
 /* CONTENT GRID */
@@ -611,18 +748,18 @@
 }
 
 .quick-action-icon.green {
-  background: #e2f5e6;
-  color: #25954b;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .quick-action-icon.orange {
-  background: #fff0df;
-  color: #e58b36;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .quick-action-icon.blue {
-  background: #e5f0ff;
-  color: #4d8fe0;
+  background: var(--agri-light-green, #E8F5E9);
+  color: var(--agri-primary, #228B45);
 }
 
 .quick-action div:nth-child(2) {
@@ -798,6 +935,11 @@
   .dashboard-stats {
     grid-template-columns: 1fr 1fr;
     gap: 11px;
+  }
+
+  .farmer-weather-widget {
+    grid-template-columns: 1fr;
+    padding: 18px;
   }
 
   .dashboard-stat-card {

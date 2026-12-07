@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Sprout,
@@ -17,32 +17,55 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../context/LanguageContext";
+import { getJson, logoutSession } from "../services/api";
 import "../styles/Earnings.css";
 
 function Earnings() {
   const { language, changeLanguage } = useLanguage();
   const te = language === "te";
+  const [earnings, setEarnings] = useState({
+    totalEarnings: 0,
+    orderCount: 0,
+    orders: [],
+    demoMode: true
+  });
+  const [error, setError] = useState("");
 
-  const monthlyEarnings = [
-    { month: te ? "జూలై" : "July", amount: 0 },
-    { month: te ? "ఆగస్టు" : "August", amount: 0 },
-    { month: te ? "సెప్టెంబర్" : "September", amount: 0 },
-    { month: te ? "అక్టోబర్" : "October", amount: 0 },
-    { month: te ? "నవంబర్" : "November", amount: 0 },
-    { month: te ? "డిసెంబర్" : "December", amount: 0 }
-  ];
+  const handleLogout = async () => {
+    setError("");
+    try {
+      await logoutSession();
+      window.location.assign("/login");
+    } catch (logoutError) {
+      setError(logoutError.message);
+    }
+  };
 
-  const payments = [];
+  useEffect(() => {
+    getJson("/api/orders/earnings")
+      .then(setEarnings)
+      .catch((loadError) => setError(loadError.message));
+  }, []);
 
-  const totalReceived = payments
-    .filter(payment => payment.status === "Received")
-    .reduce((total, payment) => total + payment.amount, 0);
-
-  const totalPending = payments
-    .filter(payment => payment.status === "Pending")
-    .reduce((total, payment) => total + payment.amount, 0);
-
-  const totalEarnings = totalReceived + totalPending;
+  const payments = earnings.orders || [];
+  const totalReceived = earnings.totalEarnings || 0;
+  const totalPending = 0;
+  const totalEarnings = totalReceived;
+  const monthlyEarnings = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date();
+    date.setMonth(date.getMonth() - (5 - index), 1);
+    const amount = payments
+      .filter((payment) => {
+        const orderDate = new Date(payment.createdAt);
+        return orderDate.getMonth() === date.getMonth() &&
+          orderDate.getFullYear() === date.getFullYear();
+      })
+      .reduce((total, payment) => total + payment.totalAmount, 0);
+    return {
+      month: date.toLocaleDateString(te ? "te-IN" : "en-IN", { month: "short" }),
+      amount
+    };
+  });
 
   return (
     <div className="earnings-layout">
@@ -91,10 +114,10 @@ function Earnings() {
         </nav>
 
         <div className="earnings-sidebar-bottom">
-          <Link to="/login" className="earnings-logout">
+          <button type="button" className="earnings-logout" onClick={handleLogout}>
             <LogOut size={19} />
             {te ? "లాగ్అవుట్" : "Logout"}
-          </Link>
+          </button>
         </div>
       </aside>
 
@@ -137,6 +160,7 @@ function Earnings() {
             </div>
           </div>
         </header>
+        {error && <p role="alert">{error}</p>}
 
         <section className="earnings-stats">
 
@@ -221,7 +245,7 @@ function Earnings() {
                 <div className="earnings-bar-area">
                   <div
                     className="earnings-bar"
-                    style={{ height: "0%" }}
+                      style={{ height: `${totalEarnings > 0 ? Math.max(4, item.amount / Math.max(...monthlyEarnings.map((entry) => entry.amount), 1) * 100) : 0}%` }}
                   />
                 </div>
 
@@ -274,6 +298,16 @@ function Earnings() {
                     </td>
                   </tr>
                 )}
+                {payments.map((payment) => (
+                  <tr key={payment._id}>
+                    <td>{payment._id.slice(-8)}</td>
+                    <td>{payment.buyerName || "Buyer"}</td>
+                    <td>{payment.productName}</td>
+                    <td>{new Date(payment.createdAt).toLocaleDateString()}</td>
+                    <td>₹{payment.totalAmount.toLocaleString("en-IN")}</td>
+                    <td>{te ? "డెమో చెల్లింపు" : "Demo paid"}</td>
+                  </tr>
+                ))}
               </tbody>
 
             </table>
@@ -282,8 +316,8 @@ function Earnings() {
 
           <p className="earnings-demo-note">
             {te
-              ? "కస్టమర్ చెల్లింపులు విజయవంతమైన తర్వాత వాటి వివరాలు ఇక్కడ కనిపిస్తాయి."
-              : "Payment records will appear here after successful customer payments."}
+              ? "ఇవి డెమో చెల్లింపుల లెక్కలు మాత్రమే; నిజమైన డబ్బు బదిలీ కాలేదు."
+              : "Demo earnings only. No real money is transferred; a payment provider must be integrated for real payouts."}
           </p>
 
         </section>

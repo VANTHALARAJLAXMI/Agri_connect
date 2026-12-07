@@ -2,10 +2,10 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --agri-green: #16834a;
-  --agri-dark: #103d29;
-  --agri-light: #eaf6ed;
-  --agri-text: #26382e;
+  --agri-green: var(--agri-primary, #228B45);
+  --agri-dark: var(--agri-dark-green, #14532D);
+  --agri-light: var(--agri-light-green, #E8F5E9);
+  --agri-text: var(--agri-ink, #24352A);
 }
 
 .agri-home {
@@ -155,7 +155,7 @@
   font-size: 11px;
   letter-spacing: 1.2px;
   font-weight: 700;
-  color: #d6ffdf;
+  color: var(--agri-dark-green, #14532D);
   margin-bottom: 27px;
 }
 
@@ -536,7 +536,7 @@
 /* FOOTER */
 
 .agri-footer {
-  background: #092b1b;
+  background: var(--agri-dark-green, #14532D);
   color: white;
   text-align: center;
   padding: 50px 20px 20px;

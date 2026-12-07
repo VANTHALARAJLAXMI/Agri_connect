@@ -1,8 +1,11 @@
 
 import React, { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
+import PublicNavbar from "../components/PublicNavbar";
 import "./Schemes.css";
 
-function Schemes({ language = "en" }) {
+function Schemes() {
+  const { language } = useLanguage();
   const [search, setSearch] = useState("");
 
   const isTelugu = language === "te";
@@ -83,7 +86,9 @@ function Schemes({ language = "en" }) {
   );
 
   return (
-    <div className="schemes-container">
+    <>
+      <PublicNavbar />
+      <div className="schemes-container">
       <div className="schemes-header">
         <h1>
           {isTelugu ? "ప్రభుత్వ పథకాలు" : "Government Schemes"}
@@ -145,7 +150,8 @@ function Schemes({ language = "en" }) {
           </p>
         )}
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 

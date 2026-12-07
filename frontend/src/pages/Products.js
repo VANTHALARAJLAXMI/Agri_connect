@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Sprout,
@@ -18,7 +18,9 @@ import {
   Leaf,
   MapPin
 } from "lucide-react";
+import ProductImage from "../components/ProductImage";
 import { useLanguage } from "../context/LanguageContext";
+import { getAssetUrl, getJson, requestJson, logoutSession } from "../services/api";
 import "../styles/Product.css";
 
 function Products() {
@@ -29,6 +31,20 @@ function Products() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [loadError, setLoadError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+
+  const handleLogout = async () => {
+    setLoadError("");
+    try {
+      await logoutSession();
+      window.location.assign("/login");
+    } catch (logoutError) {
+      setLoadError(logoutError.message);
+    }
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -53,6 +69,40 @@ function Products() {
     Available: te ? "అందుబాటులో ఉంది" : "Available",
     "Out of Stock": te ? "స్టాక్ లేదు" : "Out of Stock"
   };
+  const reviewStatuses = {
+    pending: te ? "సమీక్షలో ఉంది" : "Pending review",
+    approved: te ? "ఆమోదించబడింది" : "Approved",
+    rejected: te ? "తిరస్కరించబడింది" : "Rejected"
+  };
+
+  const loadProducts = async () => {
+    try {
+      setLoadError("");
+      const result = await getJson("/api/products/mine");
+      setProducts(result.products.map((product) => ({
+        ...product,
+        id: product._id,
+        status: product.isActive && product.quantity > 0
+          ? "Available"
+          : "Out of Stock"
+      })));
+    } catch (error) {
+      setLoadError(error.message);
+    }
+  };
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  useEffect(() => () => {
+    if (
+      imagePreview.startsWith("blob:") &&
+      typeof URL.revokeObjectURL === "function"
+    ) {
+      URL.revokeObjectURL(imagePreview);
+    }
+  }, [imagePreview]);
 
   const handleChange = (e) => {
     setFormData({
@@ -61,25 +111,64 @@ function Products() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const newProduct = {
-      ...formData,
-      id: editingId || Date.now(),
-      price: Number(formData.price),
-      quantity: Number(formData.quantity)
-    };
-
-    if (editingId) {
-      setProducts(products.map((product) =>
-        product.id === editingId ? newProduct : product
-      ));
-    } else {
-      setProducts([...products, newProduct]);
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setLoadError(te
+        ? "JPG, PNG లేదా WebP ఫోటోను ఎంచుకోండి."
+        : "Choose a JPG, PNG, or WebP photo.");
+      e.target.value = "";
+      return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      setLoadError(te
+        ? "ఫోటో పరిమాణం 5 MB లేదా అంతకంటే తక్కువగా ఉండాలి."
+        : "The photo must be 5 MB or smaller.");
+      e.target.value = "";
+      return;
+    }
+    setLoadError("");
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
 
-    closeForm();
+  const openNewProductForm = () => {
+    setImageFile(null);
+    setImagePreview("");
+    setShowForm(true);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!editingId && !imageFile) {
+      setLoadError(te
+        ? "ఉత్పత్తి ఫోటోను అప్‌లోడ్ చేయండి."
+        : "Upload a product photo before saving.");
+      return;
+    }
+    setSaving(true);
+    setLoadError("");
+    try {
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("category", formData.category);
+      payload.append("price", String(Number(formData.price)));
+      payload.append("quantity", String(Number(formData.quantity)));
+      payload.append("unit", formData.unit);
+      payload.append("location", formData.location);
+      if (imageFile) payload.append("image", imageFile);
+      await requestJson(
+        editingId ? `/api/products/${editingId}` : "/api/products",
+        { method: editingId ? "PATCH" : "POST", body: payload }
+      );
+      await loadProducts();
+      closeForm();
+    } catch (error) {
+      setLoadError(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const closeForm = () => {
@@ -94,6 +183,8 @@ function Products() {
       location: "",
       status: "Available"
     });
+    setImageFile(null);
+    setImagePreview("");
   };
 
   const handleEdit = (product) => {
@@ -106,17 +197,24 @@ function Products() {
       location: product.location,
       status: product.status
     });
+    setImageFile(null);
+    setImagePreview(product.image ? getAssetUrl(product.image) : "");
 
     setEditingId(product.id);
     setShowForm(true);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm(te
       ? "ఈ ఉత్పత్తిని తొలగించాలనుకుంటున్నారా?"
       : "Are you sure you want to delete this product?"
     )) {
-      setProducts(products.filter((product) => product.id !== id));
+      try {
+        await requestJson(`/api/products/${id}`, { method: "DELETE" });
+        await loadProducts();
+      } catch (error) {
+        setLoadError(error.message);
+      }
     }
   };
 
@@ -153,6 +251,9 @@ function Products() {
           <Link to="/earnings">
             <Wallet /> {te ? "ఆదాయం" : "Earnings"}
           </Link>
+          <Link to="/marketplace">
+            <ShoppingCart /> {te ? "కొనుగోలుదారుల మార్కెట్" : "Buyer Marketplace"}
+          </Link>
 
           <Link to="/profile">
             <User /> {te ? "నా ప్రొఫైల్" : "My Profile"}
@@ -170,9 +271,9 @@ function Products() {
             </p>
           </div>
 
-          <Link to="/login" className="products-logout">
+          <button type="button" className="products-logout" onClick={handleLogout}>
             <LogOut /> {te ? "లాగ్అవుట్" : "Logout"}
-          </Link>
+          </button>
         </div>
       </aside>
 
@@ -208,13 +309,14 @@ function Products() {
 
             <button
               className="add-product-button"
-              onClick={() => setShowForm(true)}
+              onClick={openNewProductForm}
             >
               <Plus size={19} />
               {te ? "కొత్త ఉత్పత్తిని జోడించండి" : "Add New Product"}
             </button>
           </div>
         </header>
+        {loadError && <p role="alert" className="products-error">{loadError}</p>}
 
         <section className="products-summary">
           <div>
@@ -260,12 +362,23 @@ function Products() {
             filteredProducts.map((product) => (
               <article className="product-card" key={product.id}>
                 <div className="product-card-image">
-                  <div className="product-placeholder">
-                    <Sprout size={54} />
-                  </div>
+                  {product.image
+                    ? <ProductImage
+                      src={getAssetUrl(product.image)}
+                      alt={product.name}
+                      fallbackLabel={te ? "ఫోటో అందుబాటులో లేదు" : "Photo unavailable"}
+                    />
+                    : (
+                      <div className="product-placeholder">
+                        <Sprout size={54} />
+                      </div>
+                    )}
 
                   <span className="product-status">
                     {statuses[product.status]}
+                  </span>
+                  <span className={`product-review-status ${product.reviewStatus || "approved"}`}>
+                    {reviewStatuses[product.reviewStatus || "approved"]}
                   </span>
                 </div>
 
@@ -275,6 +388,11 @@ function Products() {
                   </span>
 
                   <h3>{product.name}</h3>
+                  {product.reviewStatus === "rejected" && product.reviewNote && (
+                    <p className="product-review-note">
+                      {te ? "காரணம்" : "Review note"}: {product.reviewNote}
+                    </p>
+                  )}
 
                   <div className="product-location">
                     <MapPin size={14} />
@@ -372,6 +490,7 @@ function Products() {
                 <div className="product-form-group">
                   <label>{te ? "వర్గం" : "Category"}</label>
                   <select
+                    className="agri-select"
                     name="category"
                     value={formData.category}
                     onChange={handleChange}
@@ -382,18 +501,6 @@ function Products() {
                     <option value="Pulses">{categories.Pulses}</option>
                     <option value="Spices">{categories.Spices}</option>
                     <option value="Other">{categories.Other}</option>
-                  </select>
-                </div>
-
-                <div className="product-form-group">
-                  <label>{te ? "స్థితి" : "Status"}</label>
-                  <select
-                    name="status"
-                    value={formData.status}
-                    onChange={handleChange}
-                  >
-                    <option value="Available">{statuses.Available}</option>
-                    <option value="Out of Stock">{statuses["Out of Stock"]}</option>
                   </select>
                 </div>
               </div>
@@ -418,7 +525,7 @@ function Products() {
                   <input
                     type="number"
                     name="quantity"
-                    min="0"
+                    min="1"
                     value={formData.quantity}
                     onChange={handleChange}
                     placeholder={te ? "పరిమాణం నమోదు చేయండి" : "Enter quantity"}
@@ -431,6 +538,7 @@ function Products() {
                 <div className="product-form-group">
                   <label>{te ? "కొలత యూనిట్" : "Unit"}</label>
                   <select
+                    className="agri-select"
                     name="unit"
                     value={formData.unit}
                     onChange={handleChange}
@@ -455,6 +563,32 @@ function Products() {
                 </div>
               </div>
 
+              <div className="product-form-group">
+                <label htmlFor="product-image">
+                  {te ? "ఉత్పత్తి ఫోటో (తప్పనిసరి)" : "Product Photo (required)"}
+                </label>
+                <input
+                  id="product-image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleImageChange}
+                  required={!editingId && !imagePreview}
+                />
+                <small className="product-image-help">
+                  {te
+                    ? "JPG, PNG లేదా WebP; గరిష్ఠ పరిమాణం 5 MB."
+                    : "JPG, PNG, or WebP; maximum file size 5 MB."}
+                </small>
+                {imagePreview && (
+                  <ProductImage
+                    className="product-image-preview"
+                    src={imagePreview}
+                    alt={te ? "ఉత్పత్తి ఫోటో ప్రివ్యూ" : "Product photo preview"}
+                    fallbackLabel={te ? "ఫోటో ప్రివ్యూ అందుబాటులో లేదు" : "Photo preview unavailable"}
+                  />
+                )}
+              </div>
+
               <div className="product-modal-actions">
                 <button
                   type="button"
@@ -464,7 +598,7 @@ function Products() {
                   {te ? "రద్దు చేయండి" : "Cancel"}
                 </button>
 
-                <button type="submit" className="modal-save">
+                <button type="submit" className="modal-save" disabled={saving}>
                   {editingId
                     ? (te ? "ఉత్పత్తిని అప్‌డేట్ చేయండి" : "Update Product")
                     : (te ? "ఉత్పత్తిని సేవ్ చేయండి" : "Save Product")}

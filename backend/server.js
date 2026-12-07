@@ -3,6 +3,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 const helmet = require('helmet');
+const path = require('path');
 
 dotenv.config();
 
@@ -17,6 +18,14 @@ const marketRoutes = require('./routes/marketRoutes');
 const schemeRoutes = require('./routes/schemeRoutes');
 
 const weatherRoutes = require('./routes/weatherRoutes');
+const productRoutes = require('./routes/productRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const locationRoutes = require('./routes/locationRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const officerRoutes = require('./routes/officerRoutes');
+const advisoryRoutes = require('./routes/advisoryRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 
@@ -27,7 +36,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3000'
+    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+    credentials: true
+}));
+
+app.use('/uploads', (req, res, next) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+}, express.static(path.join(__dirname, 'uploads'), {
+    dotfiles: 'deny',
+    index: false
 }));
 
 app.use('/api/auth', authRoutes);
@@ -40,6 +58,14 @@ app.use('/api/market', marketRoutes);
 app.use('/api/schemes', schemeRoutes);
 
 app.use('/api/weather', weatherRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/locations', locationRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/officer', officerRoutes);
+app.use('/api/advisories', advisoryRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Test route
 app.get('/', (req, res) => {

@@ -1,0 +1,84 @@
+.agri-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 44px 0 15px;
+  appearance: none;
+  border: 1px solid var(--agri-border, #D1E2D3);
+  border-radius: 12px;
+  background-color: var(--agri-white, #FFFFFF);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2314532D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 17px;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.06);
+  color: var(--agri-dark-green, #14532D);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  cursor: pointer;
+}
+
+.agri-select:not(:disabled):hover {
+  border-color: var(--agri-primary, #228B45);
+  background-color: var(--agri-white, #FFFFFF);
+}
+
+.agri-select:focus-visible {
+  border-color: var(--agri-primary, #228B45);
+  outline: 3px solid var(--agri-ring, rgba(34, 139, 69, 0.18));
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--agri-primary, #228B45);
+}
+
+.agri-select:disabled {
+  border-style: dashed;
+  background-color: var(--agri-background, #F5F7F5);
+  box-shadow: none;
+  color: var(--agri-muted, #64756A);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.agri-select option {
+  background-color: var(--agri-white, #FFFFFF);
+  color: var(--agri-dark-green, #14532D);
+}
+
+.register-input-group select.agri-select {
+  min-height: 52px;
+  padding-left: 16px;
+  border-radius: 13px;
+}
+
+.product-form-group select.agri-select {
+  height: 46px;
+  min-height: 46px;
+  padding-right: 40px;
+  background-color: var(--agri-white, #FFFFFF);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2314532D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px;
+}
+
+.orders-status-select.agri-select {
+  width: auto;
+  min-width: 155px;
+  min-height: 40px;
+  padding: 0 36px 0 11px;
+  background-color: var(--agri-white, #FFFFFF);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2314532D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 15px;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agri-select {
+    transition: none;
+  }
+}

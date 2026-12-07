@@ -1,0 +1,1417 @@
+.agri-home {
+  --page-primary: #f97316;
+  --page-secondary: #ea580c;
+  --page-dark: #172554;
+  --page-soft: #fff7ed;
+  --page-tint: #ffedd5;
+  --page-border: #fed7aa;
+  --page-overlay-start: rgba(15, 23, 42, 0.94);
+  --page-overlay-end: rgba(30, 41, 59, 0.72);
+  --page-ring: rgba(249, 115, 22, 0.2);
+}
+
+.login-page {
+  --page-primary: #7c3aed;
+  --page-secondary: #5b21b6;
+  --page-dark: #312e81;
+  --page-soft: #f5f3ff;
+  --page-tint: #ede9fe;
+  --page-border: #ddd6fe;
+  --page-overlay-start: rgba(49, 46, 129, 0.95);
+  --page-overlay-end: rgba(91, 33, 182, 0.82);
+  --page-ring: rgba(124, 58, 237, 0.18);
+}
+
+.login-page--admin {
+  --page-primary: #475569;
+  --page-secondary: #6366f1;
+  --page-dark: #1e293b;
+  --page-soft: #f1f5f9;
+  --page-tint: #e2e8f0;
+  --page-border: #cbd5e1;
+  --page-ring: rgba(99, 102, 241, 0.18);
+}
+
+.login-page--officer {
+  --page-primary: #2563eb;
+  --page-secondary: #06b6d4;
+  --page-dark: #1e3a8a;
+  --page-soft: #eff6ff;
+  --page-tint: #dbeafe;
+  --page-border: #bfdbfe;
+  --page-ring: rgba(37, 99, 235, 0.18);
+}
+
+.register-page {
+  --page-primary: #0891b2;
+  --page-secondary: #0e7490;
+  --page-dark: #164e63;
+  --page-soft: #ecfeff;
+  --page-tint: #cffafe;
+  --page-border: #a5f3fc;
+  --page-overlay-start: rgba(8, 47, 73, 0.95);
+  --page-overlay-end: rgba(14, 116, 144, 0.82);
+  --page-ring: rgba(8, 145, 178, 0.18);
+}
+
+.dashboard-page {
+  --page-primary: #2563eb;
+  --page-secondary: #0ea5e9;
+  --page-dark: #1e3a8a;
+  --page-soft: #eff6ff;
+  --page-tint: #dbeafe;
+  --page-border: #bfdbfe;
+  --page-ring: rgba(37, 99, 235, 0.18);
+}
+
+.products-page {
+  --page-primary: #d97706;
+  --page-secondary: #f59e0b;
+  --page-dark: #78350f;
+  --page-soft: #fffbeb;
+  --page-tint: #fef3c7;
+  --page-border: #fde68a;
+  --page-ring: rgba(217, 119, 6, 0.18);
+}
+
+.orders-layout {
+  --page-primary: #0891b2;
+  --page-secondary: #06b6d4;
+  --page-dark: #164e63;
+  --page-soft: #ecfeff;
+  --page-tint: #cffafe;
+  --page-border: #a5f3fc;
+  --page-ring: rgba(8, 145, 178, 0.18);
+}
+
+.earnings-layout {
+  --page-primary: #7c3aed;
+  --page-secondary: #a855f7;
+  --page-dark: #4c1d95;
+  --page-soft: #faf5ff;
+  --page-tint: #f3e8ff;
+  --page-border: #e9d5ff;
+  --page-ring: rgba(124, 58, 237, 0.18);
+}
+
+.profile-layout {
+  --page-primary: #db2777;
+  --page-secondary: #f472b6;
+  --page-dark: #831843;
+  --page-soft: #fdf2f8;
+  --page-tint: #fce7f3;
+  --page-border: #fbcfe8;
+  --page-ring: rgba(219, 39, 119, 0.18);
+}
+
+.notifications-page {
+  --page-primary: #0284c7;
+  --page-secondary: #38bdf8;
+  --page-dark: #0c4a6e;
+  --page-soft: #f0f9ff;
+  --page-tint: #e0f2fe;
+  --page-border: #bae6fd;
+  --page-ring: rgba(2, 132, 199, 0.18);
+}
+
+.buyer-page,
+.service-page--weather {
+  --page-primary: #2563eb;
+  --page-secondary: #06b6d4;
+  --page-dark: #1e3a8a;
+  --page-soft: #eff6ff;
+  --page-tint: #dbeafe;
+  --page-border: #bfdbfe;
+  --page-ring: rgba(37, 99, 235, 0.18);
+}
+
+.admin-page {
+  --page-primary: #475569;
+  --page-secondary: #6366f1;
+  --page-dark: #1e293b;
+  --page-soft: #f1f5f9;
+  --page-tint: #e2e8f0;
+  --page-border: #cbd5e1;
+  --page-ring: rgba(99, 102, 241, 0.18);
+}
+
+.officer-page {
+  --page-primary: #4f46e5;
+  --page-secondary: #818cf8;
+  --page-dark: #312e81;
+  --page-soft: #eef2ff;
+  --page-tint: #e0e7ff;
+  --page-border: #c7d2fe;
+  --page-ring: rgba(79, 70, 229, 0.18);
+}
+
+.officer-reports-page {
+  --page-primary: #e11d48;
+  --page-secondary: #fb7185;
+  --page-dark: #881337;
+  --page-soft: #fff1f2;
+  --page-tint: #ffe4e6;
+  --page-border: #fecdd3;
+  --page-ring: rgba(225, 29, 72, 0.18);
+}
+
+.officer-advisories-page {
+  --page-primary: #0f766e;
+  --page-secondary: #14b8a6;
+  --page-dark: #134e4a;
+  --page-soft: #f0fdfa;
+  --page-tint: #ccfbf1;
+  --page-border: #99f6e4;
+  --page-ring: rgba(15, 118, 110, 0.18);
+}
+
+.service-page--services {
+  --page-primary: #0891b2;
+  --page-secondary: #22d3ee;
+  --page-dark: #164e63;
+  --page-soft: #ecfeff;
+  --page-tint: #cffafe;
+  --page-border: #a5f3fc;
+  --page-ring: rgba(8, 145, 178, 0.18);
+}
+
+.service-page--marketplace {
+  --page-primary: #ea580c;
+  --page-secondary: #f59e0b;
+  --page-dark: #7c2d12;
+  --page-soft: #fff7ed;
+  --page-tint: #ffedd5;
+  --page-border: #fed7aa;
+  --page-ring: rgba(234, 88, 12, 0.18);
+}
+
+.service-page--delivery {
+  --page-primary: #c2410c;
+  --page-secondary: #fb923c;
+  --page-dark: #7c2d12;
+  --page-soft: #fff7ed;
+  --page-tint: #ffedd5;
+  --page-border: #fed7aa;
+  --page-ring: rgba(194, 65, 12, 0.18);
+}
+
+.service-page--about {
+  --page-primary: #7c3aed;
+  --page-secondary: #a78bfa;
+  --page-dark: #4c1d95;
+  --page-soft: #faf5ff;
+  --page-tint: #f3e8ff;
+  --page-border: #e9d5ff;
+  --page-ring: rgba(124, 58, 237, 0.18);
+}
+
+.market-page {
+  --page-primary: #ea580c;
+  --page-secondary: #f59e0b;
+  --page-dark: #7c2d12;
+  --page-soft: #fff7ed;
+  --page-tint: #ffedd5;
+  --page-border: #fed7aa;
+  --page-ring: rgba(234, 88, 12, 0.18);
+}
+
+.schemes-container {
+  --page-primary: #9333ea;
+  --page-secondary: #c084fc;
+  --page-dark: #581c87;
+  --page-soft: #faf5ff;
+  --page-tint: #f3e8ff;
+  --page-border: #e9d5ff;
+  --page-ring: rgba(147, 51, 234, 0.18);
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) {
+  --page-primary: var(--agri-primary);
+  --page-secondary: var(--agri-dark-green);
+  --page-dark: var(--agri-dark-green);
+  --page-soft: var(--agri-light-green);
+  --page-tint: var(--agri-light-green);
+  --page-border: var(--agri-border);
+  --page-ring: var(--agri-ring);
+  --page-overlay-start: rgba(20, 83, 45, 0.96);
+  --page-overlay-end: rgba(34, 139, 69, 0.84);
+  --agri-green: var(--agri-primary);
+  --agri-dark: var(--agri-dark-green);
+  --agri-light: var(--agri-light-green);
+  --agri-forest: var(--agri-dark-green);
+  background:
+    radial-gradient(ellipse at 92% 10%, var(--page-tint), transparent 36%),
+    radial-gradient(ellipse at 8% 82%, var(--page-soft), transparent 40%),
+    linear-gradient(145deg, #f8fafc, var(--page-soft) 58%, #f8fafc);
+}
+
+.agri-home .agri-hero {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 247, 237, 0.9), rgba(255, 255, 255, 0.32)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85") center / cover no-repeat;
+}
+
+.agri-home .hero-content {
+  color: #27345f;
+}
+
+.agri-home .hero-content > p,
+.agri-home .hero-stats span {
+  color: #526078;
+}
+
+.agri-home .hero-badge {
+  border-color: var(--page-border);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--page-dark);
+}
+
+.agri-home .hero-secondary {
+  border-color: rgba(39, 52, 95, 0.28);
+  color: var(--page-dark);
+}
+
+.agri-home .hero-secondary:hover {
+  background: var(--page-dark);
+  color: #fff;
+}
+
+.agri-home .hero-content h1 span,
+.agri-home .hero-stats h3,
+.agri-home .section-heading > span,
+.agri-home .service-icon,
+.agri-home .about-features svg,
+.agri-home .product-info strong {
+  color: var(--page-primary);
+}
+
+.agri-home .hero-content h1 span,
+.agri-home .hero-stats h3 {
+  color: var(--page-primary);
+}
+
+.agri-home .agri-cta {
+  background: linear-gradient(120deg, var(--page-soft), var(--page-tint));
+  color: var(--page-dark);
+}
+
+.agri-home .agri-cta h2,
+.agri-home .agri-cta p {
+  color: var(--page-dark);
+}
+
+.login-left {
+  background:
+    linear-gradient(135deg, var(--page-overlay-start), var(--page-overlay-end)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center / cover;
+}
+
+.register-left {
+  background:
+    linear-gradient(145deg, var(--page-overlay-start), var(--page-overlay-end)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center / cover;
+}
+
+.login-page .login-brand svg,
+.login-page .login-welcome h1 span,
+.login-page .login-benefits svg,
+.login-page .login-heading > span,
+.register-page .register-brand svg,
+.register-page .register-tag,
+.register-page .register-welcome h1 span,
+.register-page .register-heading > span {
+  color: var(--page-primary);
+}
+
+.login-page .login-welcome h1 span,
+.register-page .register-welcome h1 span {
+  color: #bae6fd;
+}
+
+.login-page .login-input:focus-within,
+.register-page .register-input:focus-within {
+  border-color: var(--page-primary);
+  box-shadow: 0 0 0 4px var(--page-ring);
+}
+
+.products-page .products-sidebar,
+.orders-layout .orders-sidebar,
+.earnings-layout .earnings-sidebar,
+.profile-layout .profile-sidebar,
+.notifications-page .notification-sidebar,
+.dashboard-page .dashboard-sidebar {
+  background: linear-gradient(180deg, var(--page-dark), var(--page-primary));
+}
+
+.buyer-page .role-sidebar,
+.admin-page .role-sidebar,
+.officer-page:not(.officer-reports-page):not(.officer-advisories-page) .role-sidebar {
+  border-right: 1px solid var(--page-border);
+  background: linear-gradient(180deg, #ffffff, var(--page-soft));
+  color: #29344a;
+  box-shadow: 8px 0 24px rgba(43, 58, 97, 0.045);
+}
+
+.role-sidebar-brand,
+.role-sidebar-brand:hover,
+.role-sidebar-user strong {
+  color: var(--page-dark);
+}
+
+.role-sidebar-brand-icon,
+.role-sidebar-profile {
+  border-color: var(--page-border);
+  background: var(--page-soft);
+  color: var(--page-primary);
+}
+
+.role-sidebar-brand small,
+.role-sidebar-user small {
+  color: #68748a;
+}
+
+.role-sidebar-avatar {
+  background: var(--page-tint);
+  color: var(--page-dark);
+}
+
+.role-sidebar-link,
+.role-sidebar-logout {
+  color: #4b5563;
+}
+
+.role-sidebar-link:hover,
+.role-sidebar-link.active {
+  border-color: var(--page-border);
+  background: var(--page-tint);
+  color: var(--page-dark);
+  box-shadow: none;
+}
+
+.role-sidebar-count {
+  background: var(--page-tint);
+  color: var(--page-dark);
+}
+
+.role-sidebar-logout {
+  border-color: var(--page-border);
+}
+
+.role-sidebar-logout:hover {
+  background: var(--page-tint);
+}
+
+.dashboard-sidebar,
+.products-sidebar,
+.orders-sidebar,
+.earnings-sidebar,
+.profile-sidebar,
+.notification-sidebar {
+  background: linear-gradient(180deg, #ffffff, var(--page-soft)) !important;
+  color: #29344a;
+  border-right: 1px solid var(--page-border);
+}
+
+.dashboard-logo,
+.products-logo,
+.orders-brand,
+.earnings-brand,
+.profile-brand,
+.notification-sidebar h2,
+.dashboard-logo:hover,
+.products-logo:hover,
+.orders-brand:hover,
+.earnings-brand:hover,
+.profile-brand:hover {
+  color: var(--page-dark);
+}
+
+.dashboard-nav-link,
+.products-nav a,
+.orders-nav-link,
+.earnings-nav-link,
+.profile-nav-link,
+.notification-sidebar nav a,
+.sidebar-logout,
+.products-logout,
+.orders-logout,
+.earnings-logout,
+.profile-logout {
+  color: #4b5563;
+}
+
+.sidebar-section-title,
+.products-menu-title,
+.orders-menu-title,
+.earnings-menu-title,
+.profile-menu-title,
+.notification-sidebar p {
+  color: #718096;
+}
+
+.dashboard-nav-link.active,
+.products-nav a.active,
+.orders-nav-link.active,
+.earnings-nav-link.active,
+.profile-nav-link.active,
+.notification-sidebar nav a.active {
+  background: var(--page-tint);
+  color: var(--page-dark);
+  box-shadow: inset 3px 0 var(--page-primary);
+}
+
+.dashboard-nav-link:hover,
+.products-nav a:hover,
+.orders-nav-link:hover,
+.earnings-nav-link:hover,
+.profile-nav-link:hover,
+.notification-sidebar nav a:hover {
+  background: var(--page-soft);
+  color: var(--page-dark);
+}
+
+.dashboard-logo-icon,
+.products-logo svg,
+.orders-brand-icon,
+.earnings-brand-icon,
+.profile-brand-icon,
+.notification-sidebar nav svg {
+  background-color: var(--page-tint);
+  color: var(--page-primary);
+}
+
+.login-left {
+  color: #26344f;
+  background:
+    linear-gradient(135deg, rgba(239, 246, 255, 0.93), rgba(237, 233, 254, 0.88)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center / cover;
+}
+
+.register-left {
+  color: #26344f;
+  background:
+    linear-gradient(145deg, rgba(236, 254, 255, 0.94), rgba(219, 234, 254, 0.88)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center / cover;
+}
+
+.login-welcome p,
+.login-left-footer,
+.login-benefits div,
+.register-welcome > p,
+.register-benefits,
+.register-left-footer {
+  color: #475569;
+}
+
+.login-page .login-brand svg,
+.login-page .login-welcome h1 span,
+.login-page .login-benefits svg,
+.login-page .login-heading > span,
+.register-page .register-brand svg,
+.register-page .register-tag,
+.register-page .register-welcome h1 span,
+.register-page .register-heading > span {
+  color: var(--page-primary);
+}
+
+.login-tag,
+.register-tag {
+  border: 1px solid var(--page-border);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.login-page .login-welcome h1 span,
+.register-page .register-welcome h1 span {
+  color: var(--page-primary);
+}
+
+.public-nav-brand,
+.public-nav-brand svg,
+.public-nav-links a:hover,
+.public-nav-login:hover {
+  color: var(--page-primary);
+}
+
+.dashboard-nav-link:hover,
+.dashboard-nav-link.active,
+.products-nav a:hover,
+.products-nav a.active,
+.orders-nav-link:hover,
+.orders-nav-link.active,
+.earnings-nav-link:hover,
+.earnings-nav-link.active,
+.profile-nav-link:hover,
+.profile-nav-link.active,
+.notification-sidebar nav a:hover,
+.notification-sidebar nav a.active {
+  background: linear-gradient(110deg, var(--page-primary), var(--page-secondary));
+  color: #fff;
+}
+
+.dashboard-nav-link.active {
+  box-shadow: inset 3px 0 var(--page-tint);
+}
+
+.role-sidebar-link:hover,
+.role-sidebar-link.active {
+  background: linear-gradient(110deg, var(--page-primary), var(--page-secondary));
+}
+
+.products-page .products-header,
+.orders-layout .orders-header,
+.earnings-layout .earnings-header,
+.profile-layout .profile-header,
+.notifications-page .notification-header,
+.dashboard-page .dashboard-topbar,
+.buyer-page .buyer-header,
+.admin-page .admin-header,
+.officer-page .officer-header {
+  border-color: var(--page-border);
+  background:
+    linear-gradient(105deg, var(--page-soft), var(--page-tint)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=80") center 48% / cover;
+}
+
+.service-page-hero,
+.market-hero,
+.schemes-header {
+  border-color: var(--page-border);
+  background:
+    linear-gradient(105deg, var(--page-soft), var(--page-tint)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=80") center / cover;
+}
+
+.service-page-hero h1,
+.service-page-section-title,
+.market-hero h1,
+.market-heading h2,
+.schemes-header h1 {
+  color: var(--page-dark);
+}
+
+.service-page-eyebrow,
+.service-page-card span,
+.marketplace-page-price,
+.market-tag,
+.crop-price,
+.schemes-header h1 {
+  color: var(--page-primary);
+}
+
+.service-page-card,
+.marketplace-page-card,
+.delivery-step,
+.weather-form,
+.weather-metric,
+.scheme-card,
+.crop-card {
+  border-color: var(--page-border);
+  box-shadow: 0 12px 28px rgba(30, 41, 59, 0.07);
+}
+
+.service-page-card-icon,
+.scheme-icon,
+.crop-icon {
+  background: var(--page-tint);
+  color: var(--page-primary);
+}
+
+.market-btn,
+.schemes-grid a {
+  background: linear-gradient(135deg, var(--page-primary), var(--page-secondary));
+  color: #fff;
+}
+
+.market-btn:hover,
+.schemes-grid a:hover {
+  filter: brightness(0.94);
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) :is(
+  .public-nav-join,
+  .nav-register,
+  .hero-primary,
+  .about-button,
+  .register-submit,
+  .login-submit,
+  .add-product-button,
+  .modal-save,
+  .service-primary-link,
+  .officer-approve,
+  .notification-list-header button,
+  .buyer-filter-submit,
+  .buyer-add-button
+) {
+  background: linear-gradient(135deg, var(--page-primary), var(--page-secondary));
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) :is(
+  .public-nav-join:hover,
+  .nav-register:hover,
+  .hero-primary:hover,
+  .about-button:hover,
+  .register-submit:hover,
+  .login-submit:hover,
+  .add-product-button:hover,
+  .modal-save:hover,
+  .service-primary-link:hover,
+  .officer-approve:hover,
+  .notification-list-header button:hover,
+  .buyer-filter-submit:hover,
+  .buyer-add-button:hover
+) {
+  filter: brightness(0.94);
+}
+
+:is(
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) :is(input, select, textarea):focus {
+  border-color: var(--page-primary);
+  box-shadow: 0 0 0 3px var(--page-ring);
+  outline: none;
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) .language-switch button.active {
+  border-color: var(--page-primary);
+  background: var(--page-primary);
+  color: #fff;
+}
+
+.agri-home .agri-cta a {
+  background: var(--page-primary);
+  color: #fff;
+}
+
+.product-image-fallback {
+  display: grid;
+  min-width: 0;
+  min-height: 120px;
+  place-items: center;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--agri-light-green), var(--agri-white));
+  color: var(--agri-muted);
+  text-align: center;
+}
+
+.product-image-fallback small {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-card-image > .product-image-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.product-image-preview.product-image-fallback {
+  width: 100%;
+  max-height: 220px;
+  min-height: 120px;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.buyer-product-card > .buyer-product-image {
+  width: 100%;
+  height: 174px;
+  object-fit: cover;
+  border-radius: 11px;
+  background: linear-gradient(140deg, var(--agri-light-green), var(--agri-white));
+}
+
+.buyer-product-image.product-image-fallback {
+  background: linear-gradient(140deg, var(--agri-light-green), var(--agri-white));
+}
+
+.featured-products {
+  padding: 76px 8%;
+  background: #fff;
+}
+
+.featured-products-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.featured-products-heading span {
+  color: var(--page-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.featured-products-heading h2 {
+  margin: 8px 0 0;
+  color: #27345f;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.featured-products-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--page-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.featured-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.featured-product-card {
+  overflow: hidden;
+  border: 1px solid var(--page-border);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(30, 41, 59, 0.07);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.featured-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(30, 41, 59, 0.13);
+}
+
+.featured-product-card > img,
+.featured-product-card > .product-image-fallback {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.featured-product-card > div:last-child {
+  padding: 17px;
+}
+
+.featured-product-card > div:last-child > span {
+  color: var(--page-primary);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.featured-product-card h3 {
+  margin: 7px 0;
+  color: #27345f;
+}
+
+.featured-product-card p {
+  margin: 0 0 12px;
+  color: #68748a;
+  font-size: 13px;
+}
+
+.featured-product-card strong {
+  color: var(--page-primary);
+}
+
+.dashboard-stat-card,
+.orders-stat-card,
+.earnings-stat-card,
+.notification-summary > div,
+.admin-stat {
+  border-top-color: var(--page-primary) !important;
+}
+
+.dashboard-topbar h2,
+.products-header h1,
+.orders-header h1,
+.earnings-header h1,
+.profile-header h1,
+.notification-header h1,
+.officer-header h1,
+.buyer-header h1,
+.admin-header h1 {
+  color: var(--page-dark);
+}
+
+@media (max-width: 760px) {
+  .featured-products {
+    padding: 54px 6%;
+  }
+
+  .featured-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-product-card {
+    transition: none;
+  }
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .service-page,
+  .admin-page,
+  .officer-page,
+  .market-page,
+  .schemes-container
+) {
+  --page-primary: var(--agri-primary);
+  --page-secondary: var(--agri-dark-green);
+  --page-dark: var(--agri-dark-green);
+  --page-soft: var(--agri-light-green);
+  --page-tint: var(--agri-light-green);
+  --page-border: var(--agri-border);
+  --page-ring: var(--agri-ring);
+  --page-overlay-start: rgba(20, 83, 45, 0.96);
+  --page-overlay-end: rgba(34, 139, 69, 0.84);
+  --agri-green: var(--agri-primary);
+  --agri-dark: var(--agri-dark-green);
+  --agri-light: var(--agri-light-green);
+  --agri-forest: var(--agri-dark-green);
+  background: var(--agri-background) !important;
+  color: var(--agri-ink);
+}
+
+.agri-home .agri-hero {
+  background:
+    linear-gradient(90deg, rgba(232, 245, 233, 0.96), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.28)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85") center / cover no-repeat;
+}
+
+.agri-home .hero-content,
+.agri-home .hero-content > p,
+.agri-home .hero-stats span,
+.featured-products-heading h2,
+.featured-product-card h3 {
+  color: var(--agri-dark-green);
+}
+
+.agri-home .hero-secondary {
+  border-color: var(--agri-border);
+  color: var(--agri-dark-green);
+}
+
+.agri-home .hero-secondary:hover {
+  background: var(--agri-dark-green);
+  color: var(--agri-white);
+}
+
+.login-left,
+.register-left {
+  color: var(--agri-dark-green);
+  background:
+    linear-gradient(135deg, rgba(232, 245, 233, 0.94), rgba(255, 255, 255, 0.84)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center / cover;
+}
+
+.login-page .login-welcome h1 span,
+.register-page .register-welcome h1 span {
+  color: var(--agri-primary);
+}
+
+.dashboard-sidebar,
+.products-sidebar,
+.orders-sidebar,
+.earnings-sidebar,
+.profile-sidebar,
+.notification-sidebar,
+.role-sidebar {
+  background: linear-gradient(180deg, var(--agri-white), var(--agri-light-green)) !important;
+  border-color: var(--agri-border) !important;
+  color: var(--agri-dark-green) !important;
+}
+
+.dashboard-logo,
+.products-logo,
+.orders-brand,
+.earnings-brand,
+.profile-brand,
+.notification-sidebar h2,
+.role-sidebar-brand,
+.role-sidebar-user strong {
+  color: var(--agri-dark-green) !important;
+}
+
+.role-sidebar-link,
+.role-sidebar-logout,
+.dashboard-nav-link,
+.products-nav a,
+.orders-nav-link,
+.earnings-nav-link,
+.profile-nav-link,
+.notification-sidebar nav a,
+.sidebar-logout {
+  color: var(--agri-dark-green) !important;
+}
+
+.role-sidebar-count {
+  background: var(--agri-light-green);
+  color: var(--agri-dark-green);
+}
+
+.sidebar-section-title,
+.products-menu-title,
+.orders-menu-title,
+.earnings-menu-title,
+.profile-menu-title,
+.notification-sidebar p {
+  color: var(--agri-muted);
+}
+
+.sidebar-help {
+  border-color: var(--agri-border);
+  background: var(--agri-white);
+}
+
+.sidebar-help > svg {
+  color: var(--agri-primary);
+}
+
+.sidebar-help p {
+  color: var(--agri-muted);
+}
+
+.dashboard-logo-icon,
+.products-logo svg,
+.orders-brand-icon,
+.earnings-brand-icon,
+.profile-brand-icon,
+.notification-sidebar nav svg,
+.role-sidebar-brand-icon,
+.role-sidebar-profile {
+  background-color: var(--agri-light-green);
+  color: var(--agri-primary);
+}
+
+.dashboard-nav-link.active,
+.products-nav a.active,
+.orders-nav-link.active,
+.earnings-nav-link.active,
+.profile-nav-link.active,
+.notification-sidebar nav a.active,
+.role-sidebar-link.active {
+  background: var(--agri-light-green) !important;
+  color: var(--agri-dark-green) !important;
+  box-shadow: inset 3px 0 var(--agri-primary);
+}
+
+.dashboard-stat-card,
+.quick-panel,
+.quick-action,
+.product-card,
+.orders-stat-card,
+.orders-content,
+.earnings-stat-card,
+.earnings-chart-card,
+.earnings-payment-card,
+.profile-card,
+.profile-security-card,
+.notification-summary > div,
+.notification-item,
+.buyer-product-card,
+.buyer-cart-card,
+.officer-stat,
+.officer-panel,
+.officer-record,
+.admin-stat,
+.admin-panel {
+  border-color: var(--agri-border) !important;
+  background: var(--agri-white) !important;
+}
+
+.dashboard-page .dashboard-welcome,
+.dashboard-page .dashboard-topbar,
+.buyer-page .buyer-header,
+.admin-page .admin-header,
+.officer-page .officer-header {
+  border-color: var(--agri-border);
+  background: linear-gradient(110deg, var(--agri-light-green), var(--agri-white));
+  color: var(--agri-dark-green);
+}
+
+.dashboard-page .dashboard-welcome {
+  background: linear-gradient(110deg, var(--agri-dark-green), var(--agri-primary));
+  color: var(--agri-white);
+}
+
+.dashboard-page .welcome-button {
+  background: var(--agri-light-green);
+  color: var(--agri-dark-green);
+}
+
+.buyer-page .buyer-toolbar,
+.buyer-page .buyer-marketplace-panel,
+.buyer-page .buyer-cart-card,
+.buyer-page .buyer-orders-card,
+.buyer-page .buyer-order-row {
+  border-color: var(--agri-border) !important;
+  background: var(--agri-white) !important;
+  box-shadow: var(--agri-card-shadow);
+}
+
+.buyer-page .buyer-filter-field,
+.buyer-page .buyer-address-field,
+.buyer-page .buyer-quantity-field,
+.buyer-page .buyer-section-heading h2,
+.buyer-page .buyer-cart-total {
+  color: var(--agri-dark-green);
+}
+
+.buyer-page .buyer-filter-field input,
+.buyer-page .buyer-filter-field select,
+.buyer-page .buyer-address-field input,
+.buyer-page .buyer-quantity-field input {
+  border-color: var(--agri-border);
+  background: var(--agri-white);
+  color: var(--agri-ink);
+}
+
+.buyer-page .buyer-filter-submit,
+.buyer-page .buyer-add-button,
+.buyer-page .buyer-checkout-button {
+  border-color: var(--agri-primary);
+  background: var(--agri-primary);
+  color: var(--agri-white);
+}
+
+.buyer-page .buyer-filter-reset {
+  border-color: var(--agri-border);
+  background: var(--agri-light-green);
+  color: var(--agri-dark-green);
+}
+
+.buyer-page .buyer-product-category,
+.buyer-page .buyer-product-card > strong {
+  color: var(--agri-primary);
+}
+
+.buyer-page .buyer-product-image-fallback {
+  background: var(--agri-light-green);
+  color: var(--agri-dark-green);
+}
+
+.officer-page {
+  color: var(--agri-ink);
+}
+
+.officer-page .officer-header h1,
+.officer-page .officer-panel h2,
+.officer-page .officer-stat strong,
+.officer-page .officer-section-heading > div > span,
+.officer-page .officer-heading > span {
+  color: var(--agri-dark-green);
+}
+
+.service-page-hero,
+.market-page .market-hero,
+.schemes-container .schemes-header {
+  border-color: var(--agri-border);
+  background:
+    linear-gradient(105deg, rgba(232, 245, 233, 0.96), rgba(255, 255, 255, 0.88)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=80") center / cover;
+  color: var(--agri-dark-green);
+}
+
+.service-page-hero h1,
+.service-page-hero p,
+.service-page-section-title,
+.service-page-card h2,
+.market-hero h1,
+.market-heading h2,
+.schemes-header h1 {
+  color: var(--agri-dark-green);
+}
+
+.service-page-card,
+.marketplace-page-card,
+.weather-form,
+.weather-metric,
+.delivery-step,
+.scheme-card,
+.crop-card {
+  border-color: var(--agri-border) !important;
+  background: var(--agri-white) !important;
+  box-shadow: var(--agri-card-shadow);
+}
+
+.service-page-card:nth-child(even) {
+  background: var(--agri-white) !important;
+}
+
+.service-page-card-icon,
+.scheme-icon,
+.crop-icon {
+  background: var(--agri-light-green);
+  color: var(--agri-primary);
+}
+
+.service-page-eyebrow,
+.service-page-card span,
+.marketplace-page-price,
+.crop-price {
+  color: var(--agri-primary);
+}
+
+.weather-metric strong,
+.delivery-step h2,
+.schemes-header h1,
+.scheme-card h2 {
+  color: var(--agri-dark-green);
+}
+
+.weather-form label,
+.weather-metric span,
+.delivery-step p,
+.scheme-card p,
+.scheme-card h4 {
+  color: var(--agri-muted);
+}
+
+.weather-form input,
+.schemes-header input {
+  border-color: var(--agri-border);
+  background: var(--agri-white);
+  color: var(--agri-ink);
+}
+
+.service-primary-link,
+.market-btn,
+.schemes-grid a {
+  background: var(--agri-primary);
+  color: var(--agri-white);
+}
+
+.service-primary-link:hover,
+.market-btn:hover,
+.schemes-grid a:hover {
+  background: var(--agri-dark-green);
+}
+
+.featured-product-card p,
+.role-sidebar-brand small,
+.role-sidebar-user small {
+  color: var(--agri-muted);
+}
+
+.featured-product-card {
+  border-color: var(--agri-border);
+  box-shadow: var(--agri-card-shadow);
+}
+
+.featured-product-card:hover {
+  box-shadow: 0 18px 34px rgba(20, 83, 45, 0.13);
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) {
+  background: var(--agri-background);
+  color: var(--agri-ink);
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) :is(p, small, label, li, dt, dd, td, th, figcaption, caption) {
+  color: var(--agri-muted) !important;
+}
+
+.dashboard-page .dashboard-welcome p {
+  color: #E0F0E4 !important;
+}
+
+:is(
+  .agri-home,
+  .login-page,
+  .register-page,
+  .dashboard-page,
+  .products-page,
+  .orders-layout,
+  .earnings-layout,
+  .profile-layout,
+  .notifications-page,
+  .buyer-page,
+  .admin-page,
+  .officer-page,
+  .service-page,
+  .market-page,
+  .schemes-container
+) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  border-color: var(--agri-border);
+  background-color: var(--agri-white);
+  color: var(--agri-ink);
+}
+
+:is(input, textarea)::placeholder {
+  color: var(--agri-muted);
+  opacity: 1;
+}
+
+:is(.orders-table, .earnings-table, .admin-table) {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--agri-ink);
+}
+
+:is(.orders-table, .earnings-table, .admin-table) th {
+  border-bottom: 2px solid var(--agri-border);
+  background: #E4ECE6;
+  color: var(--agri-dark-green);
+  font-weight: 800;
+}
+
+:is(.orders-table, .earnings-table, .admin-table) td {
+  border-bottom: 1px solid var(--agri-border);
+  background: var(--agri-white);
+  color: var(--agri-ink);
+}
+
+:is(.orders-table, .earnings-table, .admin-table) tbody tr:nth-child(even) td {
+  background: #F2F6F3;
+}
+
+:is(.orders-table, .earnings-table, .admin-table) tbody tr:hover td {
+  background: #E5EFE8;
+}
+
+:is(
+  .public-nav-join,
+  .nav-register,
+  .hero-primary,
+  .about-button,
+  .register-submit,
+  .login-submit,
+  .add-product-button,
+  .modal-save,
+  .service-primary-link,
+  .officer-approve,
+  .notification-list-header button,
+  .buyer-filter-submit,
+  .buyer-add-button,
+  .buyer-checkout-button,
+  .language-switch button.active,
+  .home-language-switch button.active
+) {
+  background: var(--agri-primary) !important;
+  background-image: none !important;
+  color: var(--agri-white) !important;
+}
